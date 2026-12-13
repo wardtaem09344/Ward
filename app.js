@@ -61,7 +61,6 @@
   function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
 
 
-  var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="var(--acc-t)" stroke="var(--bg)" stroke-width="1.4"><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(0 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(72 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(144 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(216 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4.2" fill="var(--bg)"/></svg>';
 
   var KW = /^(const|let|var|await|async|function|return|if|else|export|default|import|from|new|class|def|for|in|not|and|or|None|True|False|throw)$/;
   function hl(line) {
@@ -167,7 +166,7 @@
     var trow = '<button class="trow themebtn" role="switch" aria-checked="' + (theme === "dark") + '"><span class="ti">' + (theme === "dark" ? I.moon : I.sun) + '</span><span class="tl">' + esc(t.modeLabel) + '</span><span class="sw"><i></i></span></button>';
     var top = "";
     if (bannerOn) top += '<div class="banner"><p>' + esc(t.banner[0]) + '</p><a href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(t.banner[1]) + '</a><button id="bx" aria-label="close">' + I.close + "</button></div>";
-    top += '<div class="bar"><a class="logo" href="#top"><span class="mark">' + LOGO + "</span><b>" + esc(t.brand) + "</b></a>" +
+    top += '<div class="bar"><a class="logo" href="#top"><b>' + esc(t.brand) + '<i class="ld"></i></b></a>' +
       '<nav id="nav">' + navKeys.map(function (k) { return '<a href="#' + k + '">' + esc(navLabel[k]) + "</a>"; }).join("") + trow + "</nav>" +
       '<div class="tools"><button class="pill" id="lang">' + esc(t.langSwitch) + '</button><button class="round menu" id="menu" aria-label="menu" aria-expanded="false">' + I.menu + "</button></div></div>" +
       '<div class="mpanel">' + trow + "</div>";
