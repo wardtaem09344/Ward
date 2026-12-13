@@ -697,3 +697,15 @@ nav .trow{display:none}
 
 /* ===== v21: flat backgrounds — dot grid removed ===== */
 .hero-b::after,.b-c#contact::after{content:none}
+
+/* ===== v22: terminal sequence + code window sizing ===== */
+.hero-r pre{line-height:1.7}
+.hero-r code{min-height:20.4em}
+.hero-r .l{animation-delay:var(--dl,.4s)}
+.hero-r .l.r{color:var(--acc-t)}.hero-r .l.g{color:#2fb37d}.hero-r .l.d{color:var(--mute)}
+:root:not([data-theme=light]) .hero-r .l.g{color:#4ade9f}
+.hero-r .p{color:var(--mute);font-weight:500}
+.ty{display:inline-block;overflow:hidden;white-space:pre;vertical-align:bottom;width:0;animation:typ calc(var(--n)*.045s) steps(var(--n)) forwards;animation-delay:var(--dl,0s)}
+@keyframes typ{to{width:calc(var(--n)*1ch)}}
+@media(max-width:860px){.hero-r pre{font-size:11.5px;padding:16px 14px}}
+@media(prefers-reduced-motion:reduce){.ty{width:auto;animation:none}}

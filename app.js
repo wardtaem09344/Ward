@@ -63,60 +63,95 @@
 
   var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13l9.5 23L24 19l9.5 17L43 13" fill="none" stroke="var(--acc-t)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  function cK(x) { return '<b class="k">' + x + "</b>"; }
-  function cS(x) { return '<b class="s">' + x + "</b>"; }
-  function cC(x) { return '<b class="c">' + x + "</b>"; }
+  var KW = /^(const|let|var|await|async|function|return|if|else|export|default|import|from|new|class|def|for|in|not|and|or|None|True|False|throw)$/;
+  function hl(line) {
+    var out = "", re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|([A-Za-z_@][A-Za-z0-9_]*)|(\d+)|([\s\S])/g, m;
+    while ((m = re.exec(line))) {
+      if (m[1]) out += '<b class="s">' + esc(m[1]) + "</b>";
+      else if (m[2]) out += KW.test(m[2]) ? '<b class="k">' + m[2] + "</b>" : (m[2].charAt(0) === "@" ? '<b class="s">' + m[2] + "</b>" : m[2]);
+      else if (m[3]) out += '<b class="s">' + m[3] + "</b>";
+      else out += esc(m[4]);
+    }
+    return out;
+  }
   var SNIPS = [
-    { f: "ward.config.js", l: [
-      cK("const") + " project = {",
-      "  idea: " + cS('"yours"') + ",",
-      "  design: " + cS('"clean"') + ",",
-      "  code: " + cS('"yours to keep"') + ",",
-      "};",
+    { f: "studio.config.ts", t: 8000, l: [
+      'import { defineStudio } from "@ward/core";',
       "",
-      cK("await") + " build(project);",
-      cC("// ✓ shipped. no surprises.")
+      "export default defineStudio({",
+      '  runtime: "edge",',
+      '  stack: ["next", "postgres", "redis"],',
+      '  regions: ["fra1", "dxb1"],',
+      "  checks: { types: true, e2e: true },",
+      '  release: { mode: "canary", rollback: "auto" },',
+      "});"
+    ].map(hl) },
+    { f: "terminal", term: true, steps: [
+      { cmd: "npm run build", w: 900 },
+      { o: "✗ src/lib/payments.ts:42:18", c: "r", w: 120 },
+      { o: "  TS2322: string | undefined is not", c: "d", w: 90 },
+      { o: "  assignable to type string", c: "d", w: 120 },
+      { o: "✗ build failed in 1.8s", c: "r", w: 900 },
+      { cmd: 'git commit -am "fix: require key"', w: 600 },
+      { cmd: "npm run build", w: 1100 },
+      { o: "✓ compiled in 2.1s", c: "g", w: 200 },
+      { o: "✓ 48 tests passed", c: "g", w: 500 },
+      { cmd: "vercel deploy --prod", w: 1500 },
+      { o: "✓ deployed to production", c: "g", w: 0 }
     ] },
-    { f: "api/orders.ts", l: [
-      cK("export async function") + " POST(req) {",
-      "  " + cK("const") + " user = " + cK("await") + " auth(req);",
-      "  " + cK("if") + " (!user) " + cK("return") + " deny(401);",
-      "  " + cK("const") + " data = parse(" + cK("await") + " req.json());",
-      "  " + cK("const") + " o = " + cK("await") + " db.orders.add(data);",
-      "  " + cK("await") + " queue.emit(" + cS('"order.new"') + ", o.id);",
-      "  " + cK("return") + " Response.json(o, {status:201});",
+    { f: "api/orders.ts", t: 9000, l: [
+      "export async function POST(req: Request) {",
+      "  const user = await requireUser(req);",
+      "  const body = Order.parse(await req.json());",
+      "  const order = await db.tx(async (tx) => {",
+      "    await tx.stock.hold(body.sku, body.qty);",
+      "    return tx.orders.add({ ...body, user });",
+      "  });",
+      '  await queue.publish("order.created", order);',
+      "  return Response.json(order, { status: 201 });",
       "}"
-    ] },
-    { f: "bot.py", l: [
-      "@bot.on_message",
-      cK("async def") + " reply(msg):",
-      "    ctx = " + cK("await") + " memory.load(msg.user)",
-      "    ans = " + cK("await") + " ai.ask(msg.text, ctx)",
-      "    " + cK("await") + " msg.reply(ans)",
-      "    " + cK("await") + " memory.save(msg.user, ans)",
-      "",
-      cC("# answers in seconds, 24/7")
-    ] },
-    { f: "terminal", l: [
-      cC("$") + " npm run build",
-      "✓ build ok",
-      "✓ tests passed",
-      "✓ security checks passed",
-      cC("$") + " vercel deploy --prod",
-      "✓ deployed",
-      "",
-      cC("# ship it.")
-    ] }
+    ].map(hl) },
+    { f: "bot.py", t: 9000, l: [
+      "@router.message(F.text)",
+      "async def answer(msg: Message) -> None:",
+      "    uid = msg.from_user.id",
+      "    past = await memory.recent(uid, 12)",
+      "    res = await llm.complete(",
+      "        system=PROMPT,",
+      "        messages=[*past, msg.text],",
+      "        tools=[search, calendar, invoice],",
+      "    )",
+      "    await memory.add(uid, msg.text, res.text)",
+      "    await msg.answer(res.text)"
+    ].map(hl) }
   ];
   function snipHTML(s) {
-    return s.l.map(function (x, i) { return '<span class="l" style="--i:' + i + '">' + x + "</span>"; }).join("\n") +
-      '\n<span class="l" style="--i:' + s.l.length + '"><span class="cur"></span></span>';
+    var rows = [], at = 450;
+    if (s.term) {
+      s.steps.forEach(function (st) {
+        if (st.cmd) {
+          var n = st.cmd.length;
+          rows.push('<span class="l" style="--dl:' + at + 'ms"><b class="p">$</b> <span class="ty" style="--n:' + n + '">' + esc(st.cmd) + "</span></span>");
+          at += n * 45 + 350;
+        } else {
+          rows.push('<span class="l ' + st.c + '" style="--dl:' + at + 'ms">' + esc(st.o) + "</span>");
+          at += 160;
+        }
+        at += st.w;
+      });
+      s.t = at + 3600;
+      rows.push('<span class="l" style="--dl:' + at + 'ms"><b class="p">$</b> <span class="cur"></span></span>');
+    } else {
+      s.l.forEach(function (x, i) { rows.push('<span class="l" style="--dl:' + (350 + i * 260) + 'ms">' + x + "</span>"); });
+      rows.push('<span class="l" style="--dl:' + (350 + s.l.length * 260) + 'ms"><span class="cur"></span></span>');
+    }
+    return rows.join("\n");
   }
-  var termT = null;
+  var termT = null, termTok = 0;
 
   function render() {
     clearInterval(rotT);
-    clearInterval(termT);
+    clearTimeout(termT); termTok++;
     var t = S[lang], L = S.links, ar = lang === "ar";
     root.lang = lang; root.dir = ar ? "rtl" : "ltr"; root.dataset.theme = theme;
     document.title = t.title;
@@ -258,17 +293,23 @@
 
     var tcode = document.getElementById("tcode"), tfile = document.getElementById("tfile");
     if (tcode && !noMotion) {
-      var si = 0;
-      termT = setInterval(function () {
-        if (document.hidden) return;
-        tcode.classList.add("fade");
-        setTimeout(function () {
-          si = (si + 1) % SNIPS.length;
-          tfile.textContent = SNIPS[si].f;
-          tcode.innerHTML = snipHTML(SNIPS[si]);
-          tcode.classList.remove("fade");
-        }, 350);
-      }, 7500);
+      var si = 0, tok = ++termTok;
+      var step = function () {
+        termT = setTimeout(function () {
+          if (tok !== termTok) return;
+          if (document.hidden) { step(); return; }
+          tcode.classList.add("fade");
+          setTimeout(function () {
+            if (tok !== termTok) return;
+            si = (si + 1) % SNIPS.length;
+            tfile.textContent = SNIPS[si].f;
+            tcode.innerHTML = snipHTML(SNIPS[si]);
+            tcode.classList.remove("fade");
+            step();
+          }, 350);
+        }, SNIPS[si].t);
+      };
+      step();
     }
 
     var rot = document.getElementById("rot");
