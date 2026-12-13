@@ -687,3 +687,5 @@ nav .trow{display:none}
 @keyframes eqc{0%{opacity:0;transform:translateY(10px)}12%{opacity:var(--o,.3);transform:none;filter:blur(0)}62%{opacity:var(--o,.3);filter:blur(0)}100%{opacity:0;transform:translateY(-34px) rotate(var(--r,0deg));filter:blur(6px)}}
 @media(max-width:640px){.eq{--fs:15px}}
 @media(prefers-reduced-motion:reduce){.eq{display:none}}
+#foot{content-visibility:visible}
+#foot::before{top:-1px;height:calc(var(--edge) + 1px)}
