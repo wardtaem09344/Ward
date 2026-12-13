@@ -184,7 +184,6 @@
       html += '<section class="tgs"><div class="tgc rv"><img class="tgav" src="eye-tg.jpg" alt="" width="360" height="360" loading="lazy"><h3>' + esc(t.tg.title) + "</h3><p>" + esc(t.tg.text).replace("{u}", ulink) +
         '</p><a class="btn" href="' + esc(L.telegram) + '" target="_blank" rel="noopener">' + I.telegram + esc(t.tg.btn) + "</a></div></section>";
     }
-    if (L.telegram) html += '<a class="fab" href="' + esc(L.telegram) + '" target="_blank" rel="noopener" aria-label="Telegram">' + I.telegram + "</a>";
     var mainEl = document.getElementById("main");
     mainEl.innerHTML = html;
     (function () {
