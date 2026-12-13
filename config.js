@@ -26,7 +26,9 @@ window.SITE = {
       pre: "We build",
       words: ["web apps", "AI tools", "automation", "mobile apps", "custom software"],
       p: "We design and build web apps, AI tools and automation. Small team, direct communication, clean results.",
-      facts: ["You own the code", "Reply within a day", "Direct line to the builder"]
+      facts: ["You own the code", "Reply within a day", "Direct line to the builder"],
+      mock: ["Where is my order?", "Shipped — arrives Tuesday ✓"],
+      mockLabel: "Sales"
     },
     stats: [["24h", "Typical reply time"], ["100%", "Code ownership"], ["1:1", "Direct communication"]],
     marquee: ["Web apps", "AI assistants", "Automation", "Mobile apps", "APIs", "Cloud", "Security", "Consulting"],
@@ -101,7 +103,9 @@ window.SITE = {
       pre: "نبني",
       words: ["تطبيقات ويب", "بوتات ذكية", "أتمتة", "تطبيقات موبايل", "برمجيات مخصصة"],
       p: "نصمّم ونبني تطبيقات ويب وأدوات ذكاء اصطناعي وأتمتة. فريق صغير، تواصل مباشر، ونتائج نظيفة.",
-      facts: ["الكود ملكك", "رد خلال يوم", "تواصل مباشر مع المنفّذ"]
+      facts: ["الكود ملكك", "رد خلال يوم", "تواصل مباشر مع المنفّذ"],
+      mock: ["وين طلبي؟", "تم الشحن — يصل الثلاثاء ✓"],
+      mockLabel: "المبيعات"
     },
     stats: [["24س", "زمن الرد المعتاد"], ["100%", "ملكية الكود"], ["1:1", "تواصل مباشر"]],
     marquee: ["تطبيقات ويب", "مساعدات ذكية", "أتمتة", "تطبيقات موبايل", "واجهات API", "سحابة", "أمن", "استشارات"],
