@@ -61,7 +61,7 @@
   function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
 
 
-  var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13l9.5 23L24 19l9.5 17L43 13" fill="none" stroke="var(--acc-t)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="var(--acc-t)" stroke="var(--bg)" stroke-width="1.4"><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(0 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(72 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(144 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(216 24 24)"/><ellipse cx="24" cy="13" rx="7.2" ry="10" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4.2" fill="var(--bg)"/></svg>';
 
   var KW = /^(const|let|var|await|async|function|return|if|else|export|default|import|from|new|class|def|for|in|not|and|or|None|True|False|throw)$/;
   function hl(line) {
