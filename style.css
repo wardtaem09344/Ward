@@ -384,10 +384,10 @@ nav a:hover{color:var(--acc-t)}
 ::selection{background:var(--acc);color:var(--acc-ink)}
 
 /* ===== v7: palette from the eye (crimson / warm black / cream) ===== */
-:root{--bg:#0b0a0c;--surface:#131215;--surface2:#1b191d;--line:#2a252b;--line-hi:#3a3239;--ink:#f6ede6;--mute:#a79ea4;
-  --acc:#e8283c;--acc-t:#ff5468;--acc-ink:#ffffff;--glow:#ff3b4e14;--hdr:#0b0a0cd9;--cream:#f0d3b6}
-:root[data-theme=light]{--bg:#f8f3ee;--surface:#ffffff;--surface2:#f1e9e2;--line:#e6dcd3;--line-hi:#d9cbbf;--ink:#16090c;--mute:#6c5d61;
-  --acc:#c4172b;--acc-t:#c4172b;--acc-ink:#ffffff;--glow:#c4172b10;--hdr:#f8f3eed9;--cream:#8a4b2c}
+:root{--bg:#100a0c;--surface:#131215;--surface2:#1b191d;--line:#2a252b;--line-hi:#3a3239;--ink:#f6ede6;--mute:#a79ea4;
+  --acc:#e8283c;--acc-t:#ff5468;--acc-ink:#ffffff;--glow:#ff3b4e14;--hdr:#100a0cd9;--cream:#f0d3b6}
+:root[data-theme=light]{--bg:#f7f0e9;--surface:#ffffff;--surface2:#f0e5da;--line:#e4d6c9;--line-hi:#d7c6b6;--ink:#100a0c;--mute:#6c5d61;
+  --acc:#c4172b;--acc-t:#c4172b;--acc-ink:#ffffff;--glow:#c4172b10;--hdr:#f7f0e9d9;--cream:#8a4b2c}
 .banner a{background:#fff;color:#c4172b}
 :root[data-theme=light] .banner a{color:#c4172b}
 .stat b,.num,.n,.tagc,.role{color:var(--acc-t)}
@@ -557,8 +557,8 @@ h2{font-weight:600;letter-spacing:-.025em;font-size:clamp(28px,3.8vw,44px)}
 main>.band:not(.hero-b),#foot{content-visibility:auto;contain-intrinsic-size:auto 640px}
 
 /* ===== v16: colour bands, angled/curved dividers, layered hero shapes ===== */
-:root{--ca:#0b0a0c;--cb:#f6efe8;--cc:#d11f33;--edge:clamp(34px,6vw,86px)}
-:root[data-theme=light]{--ca:#f8f3ee;--cb:#16090c;--cc:#d11f33}
+:root{--ca:#100a0c;--cb:#f7f0e9;--cc:#d11f33;--edge:clamp(34px,6vw,86px)}
+:root[data-theme=light]{--ca:#f7f0e9;--cb:#100a0c;--cc:#d11f33}
 main{max-width:none;padding:0}
 .band{position:relative;padding:clamp(88px,10vw,128px) 0 clamp(60px,8vw,96px);margin-top:-1px;background:var(--ca);color:var(--ink)}
 .band.hero-b{margin-top:0;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(70px,9vw,120px)}
@@ -571,8 +571,8 @@ main{max-width:none;padding:0}
 .e3::before{height:calc(var(--edge) * .8);border-radius:0 0 50% 50% / 0 0 100% 100%}
 
 /* alt palettes scoped to bands */
-:root:not([data-theme=light]) .b-b{--bg:#f6efe8;--surface:#ffffff;--surface2:#efe3d8;--line:#e3d4c6;--line-hi:#d5c1af;--ink:#16090c;--mute:#6a5a5e;--acc:#c4172b;--acc-t:#c4172b;--acc-ink:#fff;--glow:#c4172b12;--hi:#ffffff}
-:root[data-theme=light] .b-b{--bg:#16090c;--surface:#241519;--surface2:#2e1d22;--line:#3a272c;--line-hi:#4a343a;--ink:#f6ede6;--mute:#b3a4a8;--acc:#d11f33;--acc-t:#ff5468;--acc-ink:#fff;--glow:#ff3b4e16;--hi:#ffffff08}
+:root:not([data-theme=light]) .b-b{--bg:#f7f0e9;--surface:#ffffff;--surface2:#f0e5da;--line:#e4d6c9;--line-hi:#d7c6b6;--ink:#100a0c;--mute:#6a5a5e;--acc:#c4172b;--acc-t:#c4172b;--acc-ink:#fff;--glow:#c4172b12;--hi:#ffffff}
+:root[data-theme=light] .b-b{--bg:#100a0c;--surface:#241519;--surface2:#2e1d22;--line:#3a272c;--line-hi:#4a343a;--ink:#f6ede6;--mute:#b3a4a8;--acc:#d11f33;--acc-t:#ff5468;--acc-ink:#fff;--glow:#ff3b4e16;--hi:#ffffff08}
 .b-c{--bg:#d11f33;--surface:#ffffff1c;--surface2:#ffffff2e;--line:#ffffff4d;--line-hi:#ffffff80;--ink:#fff;--mute:#fff0f1;--acc:#fff;--acc-t:#fff;--acc-ink:#d11f33;--glow:transparent;--hi:#ffffff14}
 .b-b h1,.b-b h2,.b-b h3,.b-c h2,.b-c h3{color:var(--ink)}
 .b-b .sh p,.b-c .sh p{color:var(--mute)}
@@ -586,7 +586,7 @@ main{max-width:none;padding:0}
 .hero-r::before{inset:26px -18px -26px -18px;background:var(--acc);transform:rotate(-4deg)}
 .hero-r::after{inset:40px -34px -44px -34px;background:var(--cream);transform:rotate(5deg);opacity:.9}
 .hero-r .term{position:relative;z-index:2}
-.fchip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#16090c;font:600 13px/1 var(--sans);padding:11px 16px;border-radius:999px;box-shadow:0 14px 30px -12px #00000066;white-space:nowrap;animation:fch 5s ease-in-out infinite}
+.fchip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#100a0c;font:600 13px/1 var(--sans);padding:11px 16px;border-radius:999px;box-shadow:0 14px 30px -12px #00000066;white-space:nowrap;animation:fch 5s ease-in-out infinite}
 .fchip svg{width:16px;height:16px;color:#d11f33}
 .fchip i{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px #2fbf7133}
 .fchip.c1{top:-20px;inset-inline-end:18px}
