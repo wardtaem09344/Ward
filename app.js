@@ -63,14 +63,6 @@
 
   var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13l9.5 23L24 19l9.5 17L43 13" fill="none" stroke="var(--acc-t)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  var EYE = '<svg id="eyesvg" class="eyesvg" viewBox="0 0 120 70" width="124" height="72" role="img" aria-label="eye">' +
-    '<defs><clipPath id="eyeclip"><path d="M4 35Q60-10 116 35Q60 80 4 35Z"/></clipPath></defs>' +
-    '<g class="eyeblink"><g clip-path="url(#eyeclip)"><rect x="0" y="0" width="120" height="70" fill="#f3e6d9"/>' +
-    '<g id="eyeball"><circle cx="60" cy="35" r="23" fill="var(--acc)"/><circle cx="60" cy="35" r="23" fill="none" stroke="#0b0a0c" stroke-opacity=".35" stroke-width="3"/>' +
-    '<circle cx="60" cy="35" r="14" fill="none" stroke="#0b0a0c" stroke-opacity=".22" stroke-width="1.4"/>' +
-    '<circle cx="60" cy="35" r="9" fill="#0b0a0c"/><circle cx="53" cy="28" r="4" fill="#fff" fill-opacity=".9"/><circle cx="67" cy="41" r="1.8" fill="#fff" fill-opacity=".6"/></g>' +
-    '<path d="M0 0H120V22Q60-4 0 22Z" fill="#000" fill-opacity=".14"/></g>' +
-    '<path d="M4 35Q60-10 116 35Q60 80 4 35Z" fill="none" stroke="var(--acc-t)" stroke-width="3" stroke-linejoin="round"/></g></svg>';
   function cK(x) { return '<b class="k">' + x + "</b>"; }
   function cS(x) { return '<b class="s">' + x + "</b>"; }
   function cC(x) { return '<b class="c">' + x + "</b>"; }
@@ -149,9 +141,9 @@
       '<h1 class="rv"><span class="pre">' + esc(h.pre) + '</span><em class="rot" id="rot">' + esc(h.words[0]) + '</em></h1><p class="lead rv">' + esc(h.p) + "</p>" +
       '<div class="btns rv"><a class="btn pri" href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(t.cta) + I.arrow + '</a><a class="btn" href="#process">' + esc(t.cta2) + "</a></div>" +
       '<ul class="facts rv">' + h.facts.map(function (f) { return "<li>" + I.clean + esc(f) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="hero-r rv"><div class="eyew" aria-hidden="true">' + EYE + '</div><div class="term" dir="ltr"><div class="tb"><i></i><i></i><i></i><span id="tfile">' + SNIPS[0].f + '</span></div><pre><code id="tcode">' + snipHTML(SNIPS[0]) + '</code></pre></div></div>' + "</section>";
+      '<div class="hero-r rv"><span class="fchip c1" aria-hidden="true"><i></i>' + esc(h.facts[1]) + '</span><span class="fchip c2" aria-hidden="true">' + I.clean + esc(h.facts[0]) + '</span><div class="term" dir="ltr"><div class="tb"><i></i><i></i><i></i><span id="tfile">' + SNIPS[0].f + '</span></div><pre><code id="tcode">' + snipHTML(SNIPS[0]) + '</code></pre></div></div>' + "</section>";
 
-    html += '<div class="marquee" aria-hidden="true"><div class="mq">' +
+    html += '<div class="strip" aria-hidden="true"><div class="mq">' +
       [0, 1].map(function () { return "<div>" + t.marquee.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>"; }).join("") + "</div></div>";
 
     html += '<section id="services">' + head(num(), t.servicesTitle, t.subs.services) + '<div class="grid bento">' +
@@ -184,7 +176,20 @@
       html += '<section class="tgs"><div class="tgc rv"><img class="tgav" src="eye-tg.jpg" alt="" width="360" height="360" loading="lazy"><h3>' + esc(t.tg.title) + "</h3><p>" + esc(t.tg.text).replace("{u}", ulink) +
         '</p><a class="btn" href="' + esc(L.telegram) + '" target="_blank" rel="noopener">' + I.telegram + esc(t.tg.btn) + "</a></div></section>";
     }
-    document.getElementById("main").innerHTML = html;
+    if (L.telegram) html += '<a class="fab" href="' + esc(L.telegram) + '" target="_blank" rel="noopener" aria-label="Telegram">' + I.telegram + "</a>";
+    var mainEl = document.getElementById("main");
+    mainEl.innerHTML = html;
+    (function () {
+      var seq = ["a", "b", "a", "c", "b", "a", "c", "b", "a", "c"], edges = ["e2", "e3", "e1"], prev = "a";
+      mainEl.querySelectorAll(":scope>section").forEach(function (s, i) {
+        var wrap = document.createElement("div");
+        wrap.className = "wrap " + s.className;
+        while (s.firstChild) wrap.appendChild(s.firstChild);
+        s.className = "band b-" + seq[i] + (i ? " p-" + prev + " " + edges[i % 3] : " hero-b");
+        s.appendChild(wrap);
+        prev = seq[i];
+      });
+    })();
     document.getElementById("foot").innerHTML = '<div class="bar"><span>© ' + new Date().getFullYear() + " " + esc(t.brand) + ". " + esc(t.footer) + '</span><div class="soc">' + socials() + "</div></div>";
 
     var hd = document.getElementById("top");
@@ -352,31 +357,6 @@
         }
       }
     });
-  })();
-
-  /* eye follows pointer; wanders when idle */
-  (function () {
-    var tx = 0, ty = 0, cx = 0, cy = 0, last = 0, px = 0, py = 0, has = false;
-    document.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; has = true; last = performance.now(); }, { passive: true });
-    document.addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) { px = t.clientX; py = t.clientY; has = true; last = performance.now(); } }, { passive: true });
-    setInterval(function () {
-      if (noMotion || performance.now() - last < 2600) return;
-      tx = (Math.random() * 2 - 1) * 16; ty = (Math.random() * 2 - 1) * 7;
-    }, 1700);
-    (function loop() {
-      var svg = document.getElementById("eyesvg"), ball = document.getElementById("eyeball");
-      if (svg && ball && !noMotion && !document.hidden && window.scrollY < 900) {
-        if (has && performance.now() - last < 2600) {
-          var r = svg.getBoundingClientRect(), ex = r.left + r.width / 2, ey = r.top + r.height / 2;
-          var dx = px - ex, dy = py - ey, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-          tx = (dx / d) * 17 * k; ty = (dy / d) * 8 * k;
-        }
-        if (Math.abs(tx - cx) < 0.03 && Math.abs(ty - cy) < 0.03) { requestAnimationFrame(loop); return; }
-        cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-        ball.setAttribute("transform", "translate(" + cx.toFixed(2) + " " + cy.toFixed(2) + ")");
-      }
-      requestAnimationFrame(loop);
-    })();
   })();
 
   render();
