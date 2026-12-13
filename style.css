@@ -694,3 +694,6 @@ nav .trow{display:none}
 .sg.alt .sgh b{background:var(--acc);color:#fff}
 @media(max-width:1020px){.grid4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid4{grid-template-columns:1fr}.sgh span{flex-basis:100%;padding-inline-start:0;border:0}}
+
+/* ===== v21: flat backgrounds — dot grid removed ===== */
+.hero-b::after,.b-c#contact::after{content:none}
