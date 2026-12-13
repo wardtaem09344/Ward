@@ -140,11 +140,13 @@
     var navKeys = ["services"].concat(hasWork ? ["work"] : []).concat(["about", "process", "faq", "contact"]);
     var navLabel = Object.assign({ work: t.workTitle }, t.nav);
 
+    var trow = '<button class="trow themebtn" role="switch" aria-checked="' + (theme === "dark") + '"><span class="ti">' + (theme === "dark" ? I.moon : I.sun) + '</span><span class="tl">' + esc(t.modeLabel) + '</span><span class="sw"><i></i></span></button>';
     var top = "";
     if (bannerOn) top += '<div class="banner"><p>' + esc(t.banner[0]) + '</p><a href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(t.banner[1]) + '</a><button id="bx" aria-label="close">' + I.close + "</button></div>";
     top += '<div class="bar"><a class="logo" href="#top"><span class="mark">' + LOGO + "</span><b>" + esc(t.brand) + "</b></a>" +
-      '<nav id="nav">' + navKeys.map(function (k) { return '<a href="#' + k + '">' + esc(navLabel[k]) + "</a>"; }).join("") + "</nav>" +
-      '<div class="tools"><button class="pill" id="lang">' + esc(t.langSwitch) + '</button><button class="round" id="theme" aria-label="theme">' + (theme === "dark" ? I.sun : I.moon) + '</button><button class="round menu" id="menu" aria-label="menu">' + I.menu + "</button></div></div>";
+      '<nav id="nav">' + navKeys.map(function (k) { return '<a href="#' + k + '">' + esc(navLabel[k]) + "</a>"; }).join("") + trow + "</nav>" +
+      '<div class="tools"><button class="pill" id="lang">' + esc(t.langSwitch) + '</button><button class="round menu" id="menu" aria-label="menu" aria-expanded="false">' + I.menu + "</button></div></div>" +
+      '<div class="mpanel">' + trow + "</div>";
     document.getElementById("top").innerHTML = top;
 
     var h = t.hero;
@@ -207,7 +209,7 @@
 
     var hd = document.getElementById("top");
     document.getElementById("lang").onclick = function () { lang = lang === "en" ? "ar" : "en"; store.set("lang", lang); render(); };
-    document.getElementById("theme").onclick = function (e) {
+    var themeFn = function () {
       theme = theme === "dark" ? "light" : "dark"; store.set("theme", theme);
       var b = this.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
       if (noMotion || !document.startViewTransition) { render(); return; }
@@ -224,7 +226,8 @@
         );
       }).catch(function () {});
     };
-    document.getElementById("menu").onclick = function () { hd.classList.toggle("open"); };
+    document.querySelectorAll(".themebtn").forEach(function (bt) { bt.onclick = themeFn; });
+    document.getElementById("menu").onclick = function () { var o = hd.classList.toggle("open"); this.setAttribute("aria-expanded", o); };
     document.querySelectorAll("#nav a").forEach(function (a) { a.onclick = function () { hd.classList.remove("open"); }; });
     var bx = document.getElementById("bx");
     if (bx) bx.onclick = function () { store.set("banner", "off"); render(); };
@@ -364,22 +367,11 @@
     }
 
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest(".ic,.ico,.round,.mark,.tgav") : null;
-      if (!t) return;
-      var r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      if (!noMotion && t.animate) {
-        t.animate([{ transform: "scale(1)" }, { transform: "scale(1.28) rotate(-6deg)" }, { transform: "scale(.94)" }, { transform: "scale(1)" }], { duration: 480, easing: "cubic-bezier(.2,.9,.3,1.2)" });
-        var cols = ["#ff5468", "#e8283c", "#f0d3b6", "#ffffff"];
-        for (var i = 0; i < 12; i++) {
-          var p = document.createElement("i");
-          p.className = "burst";
-          p.style.left = x + "px"; p.style.top = y + "px";
-          p.style.background = cols[i % cols.length];
-          document.body.appendChild(p);
-          var ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.5, dist = 34 + Math.random() * 34;
-          p.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: "translate(calc(-50% + " + Math.cos(ang) * dist + "px),calc(-50% + " + Math.sin(ang) * dist + "px)) scale(.2)", opacity: 0 }], { duration: 620 + Math.random() * 200, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = (function (n) { return function () { n.remove(); }; })(p);
-        }
-      }
+      var hd = document.getElementById("top");
+      if (hd && hd.classList.contains("open") && !(e.target.closest && e.target.closest("#top"))) hd.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { var hd = document.getElementById("top"); if (hd) hd.classList.remove("open"); }
     });
   })();
 

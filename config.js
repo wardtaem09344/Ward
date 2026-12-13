@@ -86,6 +86,7 @@ window.SITE = {
     ],
     closing: ["Have an idea?", "Tell us about it — we usually reply the same day."],
     footer: "All rights reserved.",
+    modeLabel: "Dark mode",
     langSwitch: "عربي"
   },
   ar: {
@@ -163,6 +164,7 @@ window.SITE = {
     ],
     closing: ["عندك فكرة؟", "احكِ لنا عنها — نرد عادةً في اليوم نفسه."],
     footer: "جميع الحقوق محفوظة.",
+    modeLabel: "الوضع الليلي",
     langSwitch: "English"
   }
 };
