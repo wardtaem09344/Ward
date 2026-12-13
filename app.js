@@ -63,93 +63,6 @@
 
   var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13l9.5 23L24 19l9.5 17L43 13" fill="none" stroke="var(--acc-t)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  var decorStops = [];
-  var EQS = ["E = mc²", "∫ f(x) dx", "e^{iπ} + 1 = 0", "∑ 1/n² = π²/6", "a² + b² = c²", "∇·E = ρ/ε₀", "sin²θ + cos²θ = 1", "O(n log n)", "f(x) = x² − 4", "lim x→0 sin x / x = 1", "P(A|B) = P(B|A)P(A)/P(B)", "d/dx eˣ = eˣ", "φ = (1+√5)/2", "Δx·Δp ≥ ħ/2", "x = (−b ± √(b²−4ac)) / 2a", "det(A − λI) = 0"];
-  var EQC = { dark: ["#ff5468", "#f0d3b6", "#ffffff"], light: ["#c4172b", "#8a4b2c", "#16090c"], red: ["#ffffff", "#ffd5da", "#16090c"] };
-  var MESH = {
-    dark: { f: ["255,84,104", "232,40,60", "240,211,182", "255,255,255"], a: [0.05, 0.13], s: "255,255,255,0.05" },
-    light: { f: ["196,23,43", "138,75,44", "22,9,12"], a: [0.045, 0.1], s: "22,9,12,0.06" },
-    red: { f: ["255,255,255", "0,0,0", "255,200,206"], a: [0.05, 0.14], s: "255,255,255,0.12" }
-  };
-  function decor(band, kind) {
-    var cv = document.createElement("canvas");
-    cv.className = "mesh"; cv.setAttribute("aria-hidden", "true");
-    var box = document.createElement("div");
-    box.className = "eqs"; box.setAttribute("aria-hidden", "true");
-    band.insertBefore(box, band.firstChild); band.insertBefore(cv, band.firstChild);
-
-    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var cols = 0, rows = 0, pts = [], vis = true, raf = 0, last = 0, pal = MESH[kind];
-    function rnd(a, b) { return a + Math.random() * (b - a); }
-    function build() {
-      var r = band.getBoundingClientRect(); W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var cell = W < 640 ? 150 : 230;
-      cols = Math.max(3, Math.round(W / cell)); rows = Math.max(3, Math.round(H / cell)); pts = [];
-      for (var j = 0; j <= rows; j++) for (var i = 0; i <= cols; i++) {
-        var edge = i === 0 || j === 0 || i === cols || j === rows;
-        pts.push({ x: i / cols * W + (edge ? 0 : rnd(-cell * .22, cell * .22)), y: j / rows * H + (edge ? 0 : rnd(-cell * .22, cell * .22)), ph: rnd(0, 6.28), a: edge ? 0 : rnd(10, 26) });
-      }
-    }
-    function P(i, j, t) { var p = pts[j * (cols + 1) + i]; return [p.x + Math.sin(t * 0.00035 + p.ph) * p.a, p.y + Math.cos(t * 0.00042 + p.ph * 1.3) * p.a]; }
-    function tri(a, b, c, k, t) {
-      var h = (k * 9301 + 49297) % 233280 / 233280, col = pal.f[Math.floor(h * pal.f.length)];
-      var al = pal.a[0] + (pal.a[1] - pal.a[0]) * (0.5 + 0.5 * Math.sin(t * 0.0006 + h * 20));
-      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
-      ctx.fillStyle = "rgba(" + col + "," + al.toFixed(3) + ")"; ctx.fill();
-      ctx.strokeStyle = "rgba(" + pal.s + ")"; ctx.lineWidth = 1; ctx.stroke();
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, W, H);
-      for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
-        var a = P(i, j, t), b = P(i + 1, j, t), c = P(i, j + 1, t), d = P(i + 1, j + 1, t), k = j * cols + i;
-        if ((i + j) % 2) { tri(a, b, d, k * 2, t); tri(a, d, c, k * 2 + 1, t); }
-        else { tri(a, b, c, k * 2, t); tri(b, d, c, k * 2 + 1, t); }
-      }
-    }
-    function loop(ts) {
-      raf = 0;
-      if (!vis || document.hidden) return;
-      if (ts - last > 33) { last = ts; draw(ts); }
-      raf = requestAnimationFrame(loop);
-    }
-    build(); draw(0);
-    var timers = [], eqAlive = 0;
-    var tone = EQC[kind];
-    function spawn() {
-      if (!vis || document.hidden || noMotion) return;
-      if (eqAlive >= (W < 640 ? 3 : 6)) return;
-      var text = EQS[Math.floor(Math.random() * EQS.length)], el = document.createElement("span"), html = "", dur = 0;
-      el.className = "eq";
-      el.style.left = rnd(2, 82) + "%"; el.style.top = rnd(8, 88) + "%";
-      el.style.setProperty("--fs", Math.round(rnd(W < 640 ? 13 : 18, W < 640 ? 18 : 30)) + "px");
-      el.style.setProperty("--o", rnd(0.2, 0.36).toFixed(2));
-      el.style.color = tone[Math.floor(Math.random() * tone.length)];
-      el.style.transform = "rotate(" + rnd(-6, 6).toFixed(1) + "deg)";
-      text.split("").forEach(function (ch, n) {
-        var d = rnd(5.5, 9.5);
-        if (d > dur) dur = d;
-        html += '<i style="--d:' + (n * 0.07).toFixed(2) + "s;--dur:" + d.toFixed(2) + "s;--r:" + Math.round(rnd(-24, 24)) + 'deg">' + (ch === " " ? "&nbsp;" : ch) + "</i>";
-      });
-      el.innerHTML = html; box.appendChild(el); eqAlive++;
-      timers.push(setTimeout(function () { el.remove(); eqAlive--; }, (dur + text.length * 0.07 + 0.4) * 1000));
-    }
-    var si = noMotion ? 0 : setInterval(spawn, 1300);
-    if (!noMotion) { spawn(); }
-    var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
-      vis = es[0].isIntersecting;
-      if (vis && !raf && !noMotion) raf = requestAnimationFrame(loop);
-    }, { rootMargin: "100px" }) : null;
-    if (io) io.observe(band); else if (!noMotion) raf = requestAnimationFrame(loop);
-    var onR = function () { build(); draw(performance.now()); };
-    window.addEventListener("resize", onR);
-    decorStops.push(function () {
-      clearInterval(si); timers.forEach(clearTimeout);
-      if (io) io.disconnect(); if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onR);
-    });
-  }
-
   function cK(x) { return '<b class="k">' + x + "</b>"; }
   function cS(x) { return '<b class="s">' + x + "</b>"; }
   function cC(x) { return '<b class="c">' + x + "</b>"; }
@@ -203,7 +116,6 @@
 
   function render() {
     clearInterval(rotT);
-    decorStops.forEach(function (f) { f(); }); decorStops = [];
     clearInterval(termT);
     var t = S[lang], L = S.links, ar = lang === "ar";
     root.lang = lang; root.dir = ar ? "rtl" : "ltr"; root.dataset.theme = theme;
@@ -278,8 +190,6 @@
         s.className = "band b-" + seq[i] + (i ? " p-" + prev + " " + edges[i % 3] : " hero-b");
         s.appendChild(wrap);
         prev = seq[i];
-        var kind = seq[i] === "c" ? "red" : (seq[i] === "b" ? (theme === "dark" ? "light" : "dark") : (theme === "dark" ? "dark" : "light"));
-        if (s.classList.contains("hero-b") || s.id === "about" || s.id === "contact") decor(s, kind);
       });
     })();
     document.getElementById("foot").innerHTML = '<div class="bar"><span>© ' + new Date().getFullYear() + " " + esc(t.brand) + ". " + esc(t.footer) + '</span><div class="soc">' + socials() + "</div></div>";
