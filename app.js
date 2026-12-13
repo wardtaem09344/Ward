@@ -148,8 +148,14 @@
     html += '<div class="strip" aria-hidden="true"><div class="mq">' +
       [0, 1].map(function () { return "<div>" + t.marquee.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>"; }).join("") + "</div></div>";
 
-    html += '<section id="services">' + head(num(), t.servicesTitle, t.subs.services) + '<div class="grid bento">' +
-      t.services.map(function (s, i) { return '<article class="card rv' + (i === 0 ? " big1" : "") + '"><span class="ic">' + I[svcIcons[i % 8]] + "</span><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></article>"; }).join("") + "</div></section>";
+    html += '<section id="services">' + head(num(), t.servicesTitle, t.subs.services) + '<div class="svc">' +
+      t.svcGroups.map(function (g, gi) {
+        return '<div class="sg' + (gi ? " alt" : "") + '"><div class="sgh"><b>' + (gi ? "B" : "A") + "</b><h4>" + esc(g[0]) + "</h4><span>" + esc(g[1]) + '</span></div><div class="grid4">' +
+          t.services.slice(gi * 4, gi * 4 + 4).map(function (s, k) {
+            var i = gi * 4 + k;
+            return '<article class="card sc rv"><div class="sct"><span class="ic">' + I[svcIcons[i % 8]] + '</span><em>' + pad(i) + "</em></div><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + '</p><ul class="tg">' + t.svcTags[i].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></article>";
+          }).join("") + "</div></div>";
+      }).join("") + "</div></section>";
 
     if (hasWork) {
       html += '<section id="work">' + head(num(), t.workTitle, t.subs.work) + '<div class="works">' +

@@ -677,3 +677,27 @@ nav .trow{display:none}
   .mpanel{display:none!important}
   nav .trow{display:flex;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;padding-top:16px}
 }
+
+/* ===== v20: services — two tidy groups, equal cards, tags ===== */
+.svc{display:grid;gap:clamp(32px,4vw,52px)}
+.sgh{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.sgh b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 13px var(--mono)}
+.sgh h4{font:600 19px var(--serif);letter-spacing:-.01em}
+.sgh span{color:var(--mute);font-size:14.5px;flex:1 1 220px;padding-inline-start:14px;border-inline-start:1px solid var(--line-hi)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card.sc{display:flex;flex-direction:column;padding:24px;min-height:0;box-shadow:0 1px 0 var(--line)}
+.sct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.sct em{font:500 13px var(--mono);font-style:normal;color:var(--mute);letter-spacing:.06em}
+.card.sc .ic{margin-bottom:0}
+.card.sc h3{font-size:19px;margin-bottom:8px}
+.card.sc p{font-size:14.5px;line-height:1.6;flex:1}
+.tg{list-style:none;padding-inline:0;margin-inline:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.tg li{font:500 11.5px var(--mono);letter-spacing:.02em;color:var(--mute);border:1px solid var(--line-hi);border-radius:99px;padding:4px 10px}
+.card.sc:hover .tg li{border-color:var(--acc-t);color:var(--acc-t)}
+/* second group = opposite tone of the band, so the two groups read as two blocks */
+:root:not([data-theme=light]) .sg.alt .card{--surface:#100a0c;--ink:#f6ede6;--mute:#b3a4a8;--line:#2f2327;--line-hi:#43343a;--acc-t:#ff5468;background:var(--surface);border-color:var(--line);color:var(--ink)}
+:root[data-theme=light] .sg.alt .card{--surface:#f7f0e9;--ink:#100a0c;--mute:#6a5a5e;--line:#e4d6c9;--line-hi:#d7c6b6;--acc-t:#c4172b;background:var(--surface);border-color:var(--line);color:var(--ink)}
+.sg.alt .card h3{color:var(--ink)}
+.sg.alt .sgh b{background:var(--acc);color:#fff}
+@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.sgh span{flex-basis:100%;padding-inline-start:0;border:0}}

@@ -41,6 +41,8 @@ window.SITE = {
       work: "A few things we have built and shipped."
     },
     servicesTitle: "What we build",
+    svcGroups: [["Build", "Products your customers use every day"], ["Run & advise", "Keeping them safe, fast and simple"]],
+    svcTags: [["Chatbots", "Agents", "Integrations"], ["Dashboards", "APIs", "Internal tools"], ["Landing pages", "Stores", "SEO"], ["iOS", "Android", "One codebase"], ["Reviews", "Hardening", "Access"], ["Hosting", "Deploys", "Monitoring"], ["Telegram bots", "Pipelines", "Schedules"], ["Planning", "Code review", "Estimates"]],
     services: [
       ["AI & Chatbots", "Assistants, agents and integrations that do real work — not demos."],
       ["Custom Software", "Tools shaped around how your business actually runs."],
@@ -119,6 +121,8 @@ window.SITE = {
       work: "بعض ما بنيناه وأطلقناه."
     },
     servicesTitle: "ماذا نبني",
+    svcGroups: [["نبني", "منتجات يستخدمها عملاؤك كل يوم"], ["نشغّل ونرشد", "نبقيها آمنة وسريعة وبسيطة"]],
+    svcTags: [["بوتات", "وكلاء", "تكاملات"], ["لوحات تحكم", "واجهات API", "أدوات داخلية"], ["صفحات هبوط", "متاجر", "SEO"], ["iOS", "أندرويد", "كود واحد"], ["مراجعة", "تحصين", "صلاحيات"], ["استضافة", "نشر", "مراقبة"], ["بوتات تيليغرام", "خطوط عمل", "جدولة"], ["تخطيط", "مراجعة كود", "تقدير"]],
     services: [
       ["ذكاء اصطناعي وبوتات", "مساعدون ووكلاء وتكاملات تنجز عملًا حقيقيًا، لا عروضًا تجريبية."],
       ["برمجيات مخصصة", "أدوات مفصّلة على طريقة عمل شركتك."],
