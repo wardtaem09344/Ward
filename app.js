@@ -8,7 +8,7 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  var lang = store.get("lang") === "ar" ? "ar" : "en";
+  var lang = "en";
   var q = new URLSearchParams(location.search).get("lang");
   if (q) lang = q === "ar" ? "ar" : "en";
 
