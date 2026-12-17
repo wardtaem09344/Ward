@@ -715,3 +715,95 @@ nav .trow{display:none}
 [dir=rtl] .logo{font-family:var(--sans)!important;font-weight:700;letter-spacing:0}
 .logo b{font:inherit;display:inline-flex;align-items:baseline}
 .ld{display:inline-block;width:.27em;height:.27em;border-radius:50%;background:var(--acc-t);margin-inline-start:.1em}
+
+/* ===== v24: design pass — type, rtl chips, banner, always-dark code window,
+   process numerals, open principles list, faq helper, wide telegram card, footer, nav spy ===== */
+
+/* type: looser tracking so letter pairs like "ll" / "il" no longer touch */
+h1{letter-spacing:-.02em}
+.hero h1{letter-spacing:-.022em}
+h2{letter-spacing:-.012em}
+.card h3,.work h3,.steps h3,.tgc h3,.stat b,.sgh h4,.faqh b{letter-spacing:-.006em}
+.ctab h2{letter-spacing:-.016em}
+.logo{letter-spacing:-.02em}
+h1,h2,h3{word-spacing:.05em;text-wrap:balance}
+p,li{text-wrap:pretty}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4,[dir=rtl] .logo,[dir=rtl] .ctab h2,[dir=rtl] .stat b,[dir=rtl] .faqh b{letter-spacing:0;word-spacing:0}
+
+/* rtl: floating chips were stretched because old physical right/left were still set */
+.fchip.c1{right:auto;left:auto;top:-20px;inset-inline-end:18px}
+.fchip.c2{right:auto;left:auto;bottom:-20px;inset-inline-start:10px}
+
+/* hero code window: always dark, in both themes */
+.hero-r .term{--surface:#161013;--surface2:#1d1519;--ink:#f6ede6;--mute:#a1949a;--line:#2b2125;--line-hi:#3c2f35;--acc-t:#ff5468;--cream:#efcaa8;color:#f6ede6}
+.hero-r .l.g{color:#4ade9f}
+
+/* top banner: one compact line on phones */
+.banner p{margin:0}
+@media(max-width:640px){
+  .banner{padding:7px 38px 7px 12px;gap:4px 10px;font-size:12.5px;row-gap:4px}
+  [dir=rtl] .banner{padding:7px 12px 7px 38px}
+  .banner .b2{display:none}
+  .banner a{padding:3px 11px;font-size:12px}
+  .hero h1{font-size:clamp(40px,11.2vw,50px)}
+}
+
+/* header nav: active section */
+#nav a.on{color:var(--ink);background:var(--surface2)}
+
+/* process: large numerals */
+.steps li{padding-top:42px}
+.steps li:before{top:12px}
+.steps .num{display:block;font:700 40px/1 var(--serif);letter-spacing:-.02em;margin:4px 0 14px;opacity:.95}
+.b-c .steps .num{color:#fff;opacity:.95}
+[dir=rtl] .steps .num{font-family:var(--sans);letter-spacing:0}
+@media(max-width:1020px){.steps li{padding-top:0}.steps .num{font-size:34px;margin-top:0}}
+
+/* principles: open list instead of repeated cards */
+#principles .grid{gap:6px clamp(28px,4vw,64px)}
+#principles .card.pl{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:start;background:none;border:0;border-top:1px solid var(--line-hi);border-radius:0;box-shadow:none;padding:28px 0 24px;transform:none}
+#principles .card.pl:hover{transform:none;box-shadow:none;background:none;border-top-color:var(--acc-t)}
+#principles .card.pl .ic{grid-row:1/3;margin:0}
+#principles .card.pl h3{margin:2px 0 6px;font-size:20px}
+#principles .card.pl p{margin:0}
+
+/* faq: sticky left column with a Telegram helper */
+.split .fl{position:sticky;top:110px;align-self:start}
+.split .sh{position:static;margin-bottom:26px}
+.faqh{margin-top:6px;padding:22px;border:1px solid var(--line-hi);border-radius:22px;background:var(--surface);display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:340px}
+.faqh b{font:600 18px/1.3 var(--serif)}
+[dir=rtl] .faqh b{font-family:var(--sans)}
+.faqh .btn svg{width:18px;height:18px}
+[dir=rtl] .faqh .btn svg{transform:scaleX(-1)}
+@media(max-width:860px){
+  .split .fl{display:contents}
+  .split .sh{order:1}.split .faq{order:2}
+  .faqh{order:3;margin-top:22px;max-width:none}
+}
+
+/* contact band: less empty height */
+#contact .ctab{padding:8px 24px}
+
+/* telegram card: avatar | text | button on one row */
+.tgs .tgc{flex-direction:row;align-items:center;gap:clamp(20px,3vw,36px);padding:clamp(22px,3vw,34px) clamp(22px,3.4vw,40px)}
+.tgx{flex:1;min-width:0}
+.tgx h3{margin:0 0 8px}
+.tgx p{margin:0}
+.tgs .tgc .btn{margin:0;flex:none}
+@media(max-width:760px){.tgs .tgc{flex-direction:column;align-items:flex-start}.tgs .tgav{width:92px;height:92px;border-radius:22px}}
+
+/* footer */
+footer{border-top:0;margin-top:0;font-size:14px}
+#foot .fwrap{max-width:var(--w);margin:auto;padding:30px 20px 26px}
+.fgrid{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:30px 44px;align-items:start;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.fb p{color:var(--mute);margin-top:10px;max-width:22em;font-size:14.5px}
+.fn{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 40px;justify-content:start}
+.fn a{color:var(--mute);font-size:14.5px;transition:color .2s}
+.fn a:hover{color:var(--acc-t)}
+.fc{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.fm{color:var(--ink);font-weight:600;font-size:15px}
+.fm:hover{color:var(--acc-t)}
+.fcopy{padding-top:20px;font-size:13.5px;color:var(--mute)}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.fn{grid-template-columns:repeat(2,1fr)}}
+#principles .card.pl{overflow:visible;padding-inline-start:7px}

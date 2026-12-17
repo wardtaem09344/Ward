@@ -19,6 +19,7 @@ window.SITE = {
     nav: { services: "Services", about: "Studio", process: "Process", faq: "FAQ", contact: "Contact" },
     cta: "Start a project",
     cta2: "Our process",
+    faqMore: "Didn't find your answer?",
     tg: { title: "Talk directly to the builder.", text: "No account managers, no hand-offs — message {u} on Telegram.", btn: "Open Telegram" },
     banner: ["Questions? Message us on Telegram — we usually reply within a day.", "Open Telegram"],
     hero: {
@@ -99,6 +100,7 @@ window.SITE = {
     nav: { services: "الخدمات", about: "الاستوديو", process: "المراحل", faq: "أسئلة", contact: "تواصل" },
     cta: "ابدأ مشروعك",
     cta2: "كيف نعمل",
+    faqMore: "لم تجد جوابك؟",
     tg: { title: "تحدّث مباشرة مع المنفّذ.", text: "بلا مدراء حسابات ولا وسطاء — راسل {u} على تلغرام.", btn: "افتح تلغرام" },
     banner: ["عندك سؤال؟ راسلنا على تلغرام — نرد عادةً خلال يوم.", "افتح تلغرام"],
     hero: {

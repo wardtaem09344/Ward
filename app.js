@@ -146,7 +146,7 @@
     }
     return rows.join("\n");
   }
-  var termT = null, termTok = 0;
+  var termT = null, termTok = 0, spyIO = null;
 
   function render() {
     clearInterval(rotT);
@@ -165,7 +165,8 @@
 
     var trow = '<button class="trow themebtn" role="switch" aria-checked="' + (theme === "dark") + '"><span class="ti">' + (theme === "dark" ? I.moon : I.sun) + '</span><span class="tl">' + esc(t.modeLabel) + '</span><span class="sw"><i></i></span></button>';
     var top = "";
-    if (bannerOn) top += '<div class="banner"><p>' + esc(t.banner[0]) + '</p><a href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(t.banner[1]) + '</a><button id="bx" aria-label="close">' + I.close + "</button></div>";
+    var bp = t.banner[0].split(" — ");
+    if (bannerOn) top += '<div class="banner"><p><span>' + esc(bp[0]) + "</span>" + (bp[1] ? '<span class="b2"> — ' + esc(bp.slice(1).join(" — ")) + "</span>" : "") + '</p><a href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(t.banner[1]) + '</a><button id="bx" aria-label="close">' + I.close + "</button></div>";
     top += '<div class="bar"><a class="logo" href="#top"><b>' + esc(t.brand) + '<i class="ld"></i></b></a>' +
       '<nav id="nav">' + navKeys.map(function (k) { return '<a href="#' + k + '">' + esc(navLabel[k]) + "</a>"; }).join("") + trow + "</nav>" +
       '<div class="tools"><button class="pill" id="lang">' + esc(t.langSwitch) + '</button><button class="round menu" id="menu" aria-label="menu" aria-expanded="false">' + I.menu + "</button></div></div>" +
@@ -204,9 +205,10 @@
       t.process.map(function (p, i) { return '<li class="rv"><span class="num">' + pad(i) + "</span><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p></li>"; }).join("") + "</ol></section>";
 
     html += '<section id="principles">' + head(num(), t.principlesTitle, t.subs.principles) + '<div class="grid g3">' +
-      t.principles.map(function (p, i) { return '<article class="card rv"><span class="ic">' + I[prIcons[i % 6]] + "</span><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p></article>"; }).join("") + "</div></section>";
+      t.principles.map(function (p, i) { return '<article class="card pl rv"><span class="ic">' + I[prIcons[i % 6]] + "</span><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p></article>"; }).join("") + "</div></section>";
 
-    html += '<section id="faq" class="split"><div>' + head(num(), t.faqTitle, t.subs.faq) + '</div><div class="faq">' +
+    html += '<section id="faq" class="split"><div class="fl">' + head(num(), t.faqTitle, t.subs.faq) +
+      '<div class="faqh rv"><b>' + esc(t.faqMore) + '</b><a class="btn" href="' + esc(tg) + '" target="_blank" rel="noopener">' + (L.telegram ? I.telegram : I.mail) + esc(L.telegram ? t.tg.btn : L.email) + "</a></div></div><div class=\"faq\">" +
       t.faq.map(function (f) { return '<details class="rv" name="faq"><summary>' + esc(f[0]) + "<i></i></summary><p>" + esc(f[1]) + "</p></details>"; }).join("") + "</div></section>";
 
     html += '<section id="contact" class="cta"><div class="ctab rv"><div class="halo"></div><h2>' + esc(t.closing[0]) + "</h2><p>" + esc(t.closing[1]) + '</p><div class="btns"><a class="btn pri" href="' + esc(tg) + '" target="_blank" rel="noopener">' + esc(t.cta) + I.arrow + "</a>" +
@@ -215,8 +217,8 @@
     var user = (L.telegram || "").split("/").pop();
     if (L.telegram) {
       var ulink = '<a class="ulink" href="' + esc(L.telegram) + '" target="_blank" rel="noopener" dir="ltr">@' + esc(user) + "</a>";
-      html += '<section class="tgs"><div class="tgc rv"><img class="tgav" src="eye-tg.jpg" alt="" width="360" height="360" loading="lazy"><h3>' + esc(t.tg.title) + "</h3><p>" + esc(t.tg.text).replace("{u}", ulink) +
-        '</p><a class="btn" href="' + esc(L.telegram) + '" target="_blank" rel="noopener">' + I.telegram + esc(t.tg.btn) + "</a></div></section>";
+      html += '<section class="tgs"><div class="tgc rv"><img class="tgav" src="eye-tg.jpg" alt="" width="360" height="360" loading="lazy"><div class="tgx"><h3>' + esc(t.tg.title) + "</h3><p>" + esc(t.tg.text).replace("{u}", ulink) +
+        '</p></div><a class="btn pri" href="' + esc(L.telegram) + '" target="_blank" rel="noopener">' + I.telegram + esc(t.tg.btn) + "</a></div></section>";
     }
     var mainEl = document.getElementById("main");
     mainEl.innerHTML = html;
@@ -231,7 +233,28 @@
         prev = seq[i];
       });
     })();
-    document.getElementById("foot").innerHTML = '<div class="bar"><span>© ' + new Date().getFullYear() + " " + esc(t.brand) + ". " + esc(t.footer) + '</span><div class="soc">' + socials() + "</div></div>";
+    var fnav = navKeys.map(function (k) { return '<a href="#' + k + '">' + esc(navLabel[k]) + "</a>"; }).join("");
+    document.getElementById("foot").innerHTML = '<div class="fwrap"><div class="fgrid">' +
+      '<div class="fb"><a class="logo" href="#top"><b>' + esc(t.brand) + '<i class="ld"></i></b></a><p>' + esc(t.subs.about) + "</p></div>" +
+      '<div class="fn">' + fnav + "</div>" +
+      '<div class="fc">' + (L.email ? '<a class="fm" href="mailto:' + esc(L.email) + '" dir="ltr">' + esc(L.email) + "</a>" : "") + '<div class="soc">' + socials() + "</div></div></div>" +
+      '<div class="fcopy">© ' + new Date().getFullYear() + " " + esc(t.brand) + ". " + esc(t.footer) + "</div></div>";
+
+    if (spyIO) spyIO.disconnect();
+    if ("IntersectionObserver" in window) {
+      var spyLinks = document.querySelectorAll("#nav a[href^='#']");
+      spyIO = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          spyLinks.forEach(function (a) {
+            var on = a.getAttribute("href") === "#" + e.target.id;
+            a.classList.toggle("on", on);
+            if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      document.querySelectorAll("main>.band").forEach(function (el) { spyIO.observe(el); });
+    }
 
     var hd = document.getElementById("top");
     document.getElementById("lang").onclick = function () { lang = lang === "en" ? "ar" : "en"; store.set("lang", lang); render(); };
