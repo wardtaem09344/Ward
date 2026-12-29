@@ -1,0 +1,124 @@
+/* شريط الوكيل ومظهره (v3.4)
+   ترتيب التحميل مهم: الطبقات اللاحقة تتقدّم على السابقة (انظر index.html). */
+/* ═══ v3.4: الشات للأسفل، شريط الوكيل، مظهر الوكيل (DeepSeek Harness)، كتل الكود، طيّ الرسائل ═══ */
+.composer{padding:4px 12px calc(2px + env(safe-area-inset-bottom))}
+.disc{margin-top:4px;padding-bottom:2px}
+#app.home::after{flex:.72 1 0}
+.cbox{position:relative;z-index:1}
+.pmenu{position:fixed;z-index:120;min-width:230px;max-width:min(86vw,320px);background:#303136f0;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 10px 30px #0008;animation:mmup .14s}
+.pmenu .pr{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border-radius:11px;font-size:15px;text-align:right}
+.pmenu .pr:active,.pmenu .pr:hover{background:#ffffff12}
+.pmenu .pr.on{color:var(--text)}.pmenu .pr .chk{margin-right:auto;color:#d2b48a}
+.pmenu .pr .rm{margin-right:auto;color:var(--muted);display:grid;padding:4px}
+.pmenu .pr[data-new] .rm{margin:0;width:34px;height:34px;flex:none;place-items:center}.pmenu input{width:100%}
+.pmenu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+/* مظهر وضع الوكيل — قيم منقولة من DeepSeek Harness (packages/client/ui-theme + ui-conversation): الطبقات والحواف والتوهج والأزرار */
+#app.agent{--surface:#2c2c2e;--surface2:#232324;--line:#ffffff1f;--blue-soft:#d2b48a;--blue:#bc9970;--blue-bg:#d2b48a1f;--code:#1b1b1c}
+#app.agent .cbox{background:#2c2c2e;border-radius:28px;box-shadow:0 0 0 .5px #ffffff1f,0 3px 8px #0000002e,0 0 16px #00000020}
+#app.agent .cbox::after{display:none}
+#app.agent .cbox,#app.agent .cbox:not(.open){display:block;padding:12px 14px 10px;border-radius:28px}
+#app.agent .cbox:not(.open) .crow{display:flex}
+#app.agent .cbox textarea,#app.agent .cbox:not(.open) textarea{display:block;width:100%;min-height:44px;max-height:38vh;padding:4px 6px 0;font-size:16px;line-height:1.65}
+#app.agent .pills{display:none!important}
+#app.agent .crow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:nowrap}
+#app.agent .actl{display:flex;flex:1;min-width:0;align-items:center;gap:2px;overflow:hidden}
+#app.agent #attach,#app.agent .cbox:not(.open) #attach{width:34px;height:34px;border-radius:999px;background:#ffffff14;color:var(--text);flex:none;display:grid;place-items:center}
+#app.agent #attach svg{width:17px;height:17px}
+#app.agent .send,#app.agent .cbox:not(.open) .send{width:40px;height:40px;flex:none}
+#app.agent .send svg{width:20px;height:20px}
+#app.agent .composer{padding:4px 12px calc(2px + env(safe-area-inset-bottom))}
+#app.agent .disc{display:none}
+#app.agent header .mpick{display:none}
+#app.agent header .title{margin:0 6px;font-size:15.5px}
+#app.agent .acts .ib{width:30px;height:30px}#app.agent .acts .ib svg{width:15px;height:15px}
+#app.agent .uacts .ib{width:28px;height:28px}#app.agent .uacts .ib svg{width:14px;height:14px}
+/* الشريحتان فوق البطاقة */
+.achips,.astrip{display:none}
+#app.agent .achips{display:flex;gap:6px;margin:0 2px 8px;overflow-x:auto;scrollbar-width:none}
+#app.agent .achips[hidden],#app.agent .astrip[hidden]{display:none}
+.achip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--text);background:transparent;flex:0 1 auto;min-width:0;white-space:nowrap}
+.achip b{font-weight:500;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.achip svg{width:17px;height:17px;color:var(--muted);flex:none}.achip svg.cd{width:13px;height:13px}
+.achip:hover,.achip:active,.achip[aria-expanded=true]{background:#ffffff14}
+#app.agent:not(.home) .achip{height:28px;font-size:13px;padding:0 8px}#app.agent:not(.home) .achip svg{width:14px;height:14px}
+.asel{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 8px;border-radius:10px;color:var(--text);font-size:14px;font-weight:500;background:transparent;flex:0 1 auto;min-width:0;white-space:nowrap}
+.asel svg{width:18px;height:18px;color:var(--muted);flex:none}.asel svg.cd{width:13px;height:13px}
+.asel b{font-weight:500;overflow:hidden;text-overflow:ellipsis;min-width:0}.asel small{color:var(--muted);font-size:13px;font-weight:400}
+.asel:hover,.asel:active,.asel[aria-expanded=true]{background:#ffffff14}
+.asel.ro{color:#f5b95a}.asel.ro svg{color:#f5b95a}
+#ampick{flex:1;justify-content:center;max-width:none}
+/* شريط الحالة تحت البطاقة */
+#app.agent .astrip{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 2px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.astrip .ast{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:9px;background:transparent;color:var(--muted)}
+.astrip .ast svg{width:16px;height:16px}
+.astrip .ast.ring{background:#ffffff10}
+.astrip .ast:hover,.astrip .ast:active{background:#ffffff18}
+.astrip .ast.hi{color:#f5b95a}
+.astrip .tk{fill:none;stroke:#ffffff26;stroke-width:2}.astrip .fl{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* القوائم بنمط Harness */
+.pmenu.wide{left:12px!important;right:12px!important;max-width:none;width:auto;max-height:58vh;overflow:auto;padding:8px;border-radius:20px}
+.pmenu .sec{font-size:13px;color:var(--muted);padding:10px 12px 4px}
+.pmenu .pr .d{flex:1;text-align:left;color:var(--muted);font-size:13.5px;margin-inline-start:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pmenu .pr b.t{font-weight:500;white-space:nowrap}
+.pmenu .pr .v{margin-inline-start:auto;color:var(--muted);display:inline-flex;align-items:center;gap:4px;font-size:14px}
+.pmenu .pr .v svg{width:14px;height:14px}
+.pmenu .pr svg{flex:none;color:var(--muted)}
+.pmenu .pr.big{align-items:flex-start;padding:12px 14px}.pmenu .pr.big small{display:block;color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:3px;white-space:normal}
+.pmenu .cbar{height:6px;border-radius:9px;background:#ffffff1a;margin:10px 12px;overflow:hidden}.pmenu .cbar i{display:block;height:100%;background:#d2b48a;border-radius:9px}
+.pmenu .cr{display:flex;align-items:center;gap:9px;padding:6px 12px;font-size:14.5px}.pmenu .cr i{width:11px;height:11px;border-radius:3px;flex:none}.pmenu .cr span{margin-inline-start:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+/* لوحة الخطة المثبتة فوق الشات */
+.ptop{display:none}
+#app.agent .ptop{display:block;margin:0 12px 6px;border-radius:16px;background:#232324;border:1px solid #ffffff14;overflow:hidden}
+#app.agent .ptop[hidden]{display:none}
+.ptop .ph{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;font-size:14px;font-weight:600;text-align:right}
+.ptop .ph span.c{margin-inline-start:auto;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.ptop .ph svg{width:15px;height:15px;color:var(--muted);transition:transform .15s}.ptop.open .ph svg.cv{transform:rotate(180deg)}
+.ptop .pbar{height:3px;background:#ffffff14}.ptop .pbar i{display:block;height:100%;background:#41c977;transition:width .3s}
+.ptop .pl{max-height:24vh;overflow:auto;padding:4px 12px 8px}
+.ptop .pti{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:14.5px;line-height:1.55}
+
+.ptop .ptc{width:16px;height:16px;border-radius:999px;border:1.5px solid #ffffff3a;flex:none;margin-top:3px;display:grid;place-items:center;color:#41c977}
+.ptop .pti.done .ptc{border-color:#41c977}.ptop .pti.doing .ptc{border-color:#d2b48a}
+.ptop .ptc svg{width:11px;height:11px}
+/* تجميع الأعمال */
+.wsum{display:flex;align-items:center;gap:8px;width:100%;padding:6px 2px;color:var(--muted);font-size:14.5px;text-align:right}
+.wsum svg{width:16px;height:16px;flex:none}.wsum .wl{flex:0 1 auto;min-width:0}
+.wsum .wc{display:inline-grid;transition:transform .15s}.wsum.open .wc{transform:rotate(180deg)}
+.wsum.live{color:var(--text)}
+.wlist{margin:2px 0 8px;padding-inline-start:10px;border-inline-start:2px solid #ffffff14}
+.say{margin:6px 0}
+#app.agent textarea{caret-color:#d2b48a}
+#app.agent .ubub{background:#2c2c2e;border-radius:16px;line-height:1.75}
+#app.agent #chatwrap::after{content:'';position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(180deg,#15151700,#151517);pointer-events:none}
+#chatwrap{position:relative}
+#app.agent .ib:hover,#app.agent .ib:active{background:#ffffff14}
+#app.agent .ib{border-radius:10px}
+#app.agent .fop,#app.agent .tdi{font-size:15px}
+#app.agent .todo,#app.agent .fview,#app.agent .fcard{background:#1b1b1c;border-color:#ffffff14}
+#app.agent .srcchip,#app.agent .pill{border-color:#ffffff1f}
+#app.agent .pill.on{background:#d2b48a1f;color:#d2b48a;border-color:#d2b48a66}
+#app.agent .errbox{background:#3c1f1b;border-color:#fa423e55}
+.dl-add,#app.agent .dl.add,#app.agent .dadd{background:#1f3124;color:#41c977}
+.dl-del,#app.agent .dl.del,#app.agent .ddel{background:#3c1f1b;color:#fa423e}
+/* رسالة المستخدم: كتل الكود، المرفقات، الطيّ */
+.ubub{position:relative}
+.ubub .ucb{margin:8px 0 2px;background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden;direction:ltr;text-align:left}
+.ubub .ucb>b{display:flex;justify-content:space-between;padding:6px 12px;font:600 12px/1.6 var(--font);color:var(--muted);background:#ffffff08}
+.ubub .ucb pre{margin:0;padding:10px 12px;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;max-height:340px;color:#d7d8dd}
+.ubub.clamp{max-height:9.4em;overflow:hidden;padding-bottom:26px}
+.ubub.clamp::before{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#0000,var(--surface) 78%);border-radius:0 0 22px 22px;pointer-events:none}
+.ubub .uex{position:absolute;left:10px;bottom:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;color:var(--text);z-index:1}
+.ubub .uex svg{width:15px;height:15px;transition:transform .2s}
+.ubub .uex.o svg{transform:rotate(180deg)}
+.ufile.code{cursor:pointer;color:var(--text);display:inline-flex;gap:6px;align-items:center}
+.ufile img,.fchip img{width:44px;height:44px;border-radius:8px;object-fit:cover;display:block}
+.fchip.img{padding:3px}.fchip.img span{display:none}
+.ufiles img.big{width:auto;max-width:170px;max-height:170px;height:auto;border-radius:14px}
+.fchip.code{color:var(--text)}
+.fchip small{color:var(--muted);font-size:11.5px}
+/* أزرار ما بعد الرد: أصغر وأهدأ */
+.acts{justify-content:flex-start;gap:0;margin-top:8px;max-width:none}
+.acts .ib{width:34px;height:34px;border-radius:9px;color:var(--muted)}
+.acts .ib svg{width:17px;height:17px}
+.acts .ib.on{color:var(--blue-soft)}
+.uacts .ib{width:30px;height:30px}.uacts .ib svg{width:16px;height:16px}

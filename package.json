@@ -1,0 +1,10 @@
+{
+  "name": "aiseek-chat",
+  "private": true,
+  "description": "Arabic multi-model chat (static client + Vercel serverless API)",
+  "dependencies": {
+    "@vercel/sandbox": "^5.4.1",
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0"
+  }
+}

@@ -1,0 +1,495 @@
+/* v3.40 — قسم البصريات */
+/* ألوان موحّدة لأيقونات الملفات */
+.fcard .fic{background:color-mix(in srgb,var(--fk,#9aa0a6) 17%,transparent);color:var(--fk,var(--blue-soft))}
+.fcard .fic.ok{background:color-mix(in srgb,var(--fk,#7fdc98) 17%,transparent);color:var(--fk,#7fdc98)}
+.fmini .fx{background:color-mix(in srgb,var(--fk,#9aa0a6) 18%,transparent)!important;color:var(--fk,#9aa0a6)!important;border-color:color-mix(in srgb,var(--fk,#9aa0a6) 40%,transparent)!important}
+.fcard .fic,.fcard .fic.ok{border-color:color-mix(in srgb,var(--fk,#77562a) 55%,transparent)}
+.code.cc .cfade b{font-weight:400}
+.fchip{border-inline-start:3px solid var(--fk,transparent)}
+.fchip.img{border-inline-start:0}
+/* بطاقة الكود */
+.code.cc{border-radius:16px;transition:border-color .2s}
+.code.cc .code-h{padding:7px 10px 7px 14px;background:color-mix(in srgb,var(--fk) 8%,var(--surface))}
+.code.cc .code-h .lang{display:inline-flex;align-items:center;gap:8px;margin:0;margin-inline-end:auto;color:var(--fk);font-weight:600;letter-spacing:.3px;order:-1}
+.code-h .ldot{width:9px;height:9px;border-radius:50%;background:var(--fk);box-shadow:0 0 8px color-mix(in srgb,var(--fk) 60%,transparent)}
+.code-h .lang .spin{width:12px;height:12px}
+.code.cc .code-h button{padding:7px 9px;border-radius:9px}
+.code.cc .code-h button.ok{color:#7fdc98;animation:cpok .35s ease}
+@keyframes cpok{50%{transform:scale(1.25)}}
+.code.cc.big pre{max-height:calc(1.7em*9 + 24px);overflow:hidden;position:relative}
+.code.cc.big.open pre{max-height:none;overflow-x:auto}
+.code.cc.big.html pre{max-height:calc(1.7em*7 + 24px)}
+.code.cc .cfade{display:flex;align-items:flex-end;justify-content:center;width:100%;height:64px;margin-top:-64px;position:relative;padding:0 0 8px;background:linear-gradient(to bottom,transparent,var(--code) 78%);color:#b9bbc2;font-size:13px;cursor:pointer}
+.code.cc .cfade span{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;background:#ffffff12}
+.code.cc.open .cfade{height:auto;margin:0;background:none;padding:4px 0 10px}
+.code.cc .cfade svg{transition:transform .2s}.code.cc.open .cfade svg{transform:rotate(180deg)}
+/* هيكل التحميل */
+.skl{display:flex;flex-direction:column;gap:12px;padding:20px 16px;max-width:760px;margin:0 auto;animation:cinfade .2s}
+.skl i{display:block;height:14px;border-radius:8px;background:linear-gradient(100deg,#ffffff0b 30%,#ffffff1c 50%,#ffffff0b 70%);background-size:300% 100%;animation:sklsh 1.2s linear infinite}
+.skl i.u{height:38px;width:55%;margin-inline-start:auto;border-radius:16px}.skl i.u.s{width:36%}
+.skl i.w1{width:92%}.skl i.w2{width:78%}.skl i.w3{width:60%}
+@keyframes sklsh{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes cinfade{from{opacity:0}}
+#chat.cin{animation:chatin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes chatin{from{opacity:0;transform:translateY(10px)}}
+/* عارض الصور */
+.ivw{position:fixed;inset:0;z-index:320;background:rgba(0,0,0,.94);display:grid;place-items:center;touch-action:none;overflow:hidden;animation:cinfade .18s}
+.ivw.out{opacity:0;transition:opacity .18s}
+.ivw img{max-width:100vw;max-height:100vh;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform}
+.ivw .ivx{position:fixed;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:50%;background:#ffffff1c;color:#fff;display:grid;place-items:center;z-index:2}
+.ivw .ivc{position:fixed;bottom:0;left:0;right:0;padding:26px 18px 22px;background:linear-gradient(transparent,#000c);color:#e6e6ea;font-size:14px;text-align:center;pointer-events:none}
+/* هزة الخطأ */
+.errbox.shk{animation:errshk .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes errshk{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+/* قفل الإرسال أثناء التشغيل */
+#cbox.runlock textarea,.runlock textarea{cursor:default;caret-color:transparent}
+.runlock #attach{opacity:.4}
+/* وهج شارة Pro */
+.lkb,.mmenu.mk .lkb{position:relative;animation:proglow 2.6s ease-in-out infinite}
+@keyframes proglow{50%{box-shadow:0 0 10px #e3b56a88,0 0 2px #e3b56a;color:#f4d9a6}}
+.mmenu.mk .lkb{box-shadow:0 0 0 #0000}
+.mtabs button.lk:not(.on){animation:proglow 3s ease-in-out infinite;border-radius:999px}
+/* انتقال «الورقة» لملخص المهمة */
+.sump{transform-origin:50% 100%;animation:paperUp .34s cubic-bezier(.2,.85,.25,1)!important}
+@keyframes paperUp{from{opacity:0;transform:translateY(46px) perspective(900px) rotateX(-16deg) scale(.97)}60%{opacity:1}to{transform:none}}
+.sumb.out .sump{transition:transform .22s ease-in,opacity .22s!important;transform:translateY(52px) perspective(900px) rotateX(-12deg) scale(.97)!important;opacity:0}
+.sumv{animation:paperIn .26s ease-out}
+@keyframes paperIn{from{opacity:0;transform:translateX(-14px) rotate(-.4deg)}}
+/* لوحة وضع المهمة لغير المشتركين */
+.tpanel{position:fixed;inset:0;z-index:310;display:flex;justify-content:center;overflow:hidden;animation:cinfade .22s;color:#f1f1f4}
+.tpanel.out{opacity:0;transition:opacity .22s}
+.tp-bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#3b2e1c 0%,#1a1a1c 55%,#121214 100%)}
+.tp-x{position:absolute;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:50%;background:#ffffff14;color:#fff;display:grid;place-items:center;z-index:3}
+.tp-body{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;max-width:460px;padding:64px 22px calc(22px + env(safe-area-inset-bottom));height:100%}
+.tp-ico{width:44px;height:44px;border-radius:14px;background:#ffffff14;display:grid;place-items:center;color:#e3c48c;margin-bottom:14px}
+.tp-pages{position:relative;flex:1;width:100%;min-height:0}
+.tp-pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateX(-28px);pointer-events:none;transition:opacity .35s,transform .35s}
+.tp-pg.on{opacity:1;transform:none;pointer-events:auto}.tp-pg.pre{transform:translateX(28px)}
+.tp-pg h2{font-size:25px;font-weight:700;margin:4px 0 10px;line-height:1.3}
+.tp-pg p{font-size:15.5px;line-height:1.7;color:#c4c4cb;margin:0 0 22px;max-width:380px}
+.tp-vis{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.tp-hero{position:relative;width:190px;height:190px;display:grid;place-items:center}
+.tp-hero span{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d9a8,#b98b4a 60%,#6d4d22);display:grid;place-items:center;color:#2a1d0a;box-shadow:0 0 40px #d9a65a66}
+.tp-hero i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #e3b56a55;animation:tpring 3s ease-out infinite}.tp-hero i+i{animation-delay:1.5s}
+@keyframes tpring{from{transform:scale(.5);opacity:1}to{transform:scale(1.15);opacity:0}}
+.tp-list{width:100%;background:#ffffff0d;border:1px solid #ffffff14;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.tp-row{display:flex;align-items:center;gap:12px;text-align:start;font-size:15.5px}
+.tp-st{width:24px;height:24px;border-radius:50%;border:2px solid #ffffff33;display:grid;place-items:center;position:relative;flex:none;animation:tpok .5s calc(var(--d) + .4s) forwards}
+.tp-st b{opacity:0;color:#1b1712;display:grid;animation:tpb .3s calc(var(--d) + .7s) forwards}.tp-st .sp{display:none}
+@keyframes tpok{to{background:#e3b56a;border-color:#e3b56a}}@keyframes tpb{to{opacity:1}}
+.tp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
+.tp-ic{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:tpup .45s var(--d) forwards}
+.tp-ic span{width:54px;height:54px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff14;display:grid;place-items:center;color:#e3c48c}
+.tp-ic small{font-size:12px;color:#b8b8c0}
+@keyframes tpup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tp-tl{display:flex;flex-direction:column;gap:12px;width:100%;position:relative;padding-inline-start:6px}
+.tp-n{display:flex;align-items:center;gap:12px;opacity:0;animation:tpup .45s var(--d) forwards;background:#ffffff0d;border:1px solid #ffffff12;border-radius:14px;padding:10px 12px;text-align:start}
+.tp-n .c{color:#e3c48c;display:grid}.tp-n em{font-style:normal;flex:1;direction:ltr;text-align:left;font-size:14.5px}
+.tp-n b{color:#7fdc98}.tp-n b.x{color:#ff7b7b}
+.tp-inc{font-size:13.5px;color:#e3c48c;margin:6px 0 12px;letter-spacing:.2px}
+.tp-nav{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.tp-dots{display:flex;gap:7px}.tp-dots i{width:7px;height:7px;border-radius:50%;background:#ffffff30;transition:.25s}.tp-dots i.on{width:20px;border-radius:5px;background:#e3c48c}
+.tp-ar{width:36px;height:36px;border-radius:50%;background:#ffffff12;color:#fff;display:grid;place-items:center}
+.tp-ar:disabled{opacity:.3}
+.tp-ar svg{transform:rotate(0)}.tp-ar:not(.nx) svg{transform:scaleX(-1)}
+.tp-cta{width:100%;height:54px;border-radius:999px;background:#f4f1ea;color:#1b1712;font-size:17px;font-weight:700}
+.tp-cta:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.tp-pg,.tp-ic,.tp-n,.skl i,.proglow{animation:none!important;transition:none}.tp-ic,.tp-n{opacity:1}}
+.tp-row em{font-style:normal}
+
+/* حالة تحليل الصورة (وهج ذهبي) */
+.vstat{display:flex;margin:8px 0 2px}
+.vstat .vg{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#e3b56a14;border:1px solid #e3b56a33;font-size:14px;font-weight:600;color:transparent;background-image:linear-gradient(100deg,#a07a3c 25%,#ffe6b0 50%,#a07a3c 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:vgl 1.7s linear infinite,vgb 2.4s ease-in-out infinite}
+.vstat .vg i{width:8px;height:8px;border-radius:50%;background:#e3b56a;box-shadow:0 0 10px #e3b56a;animation:vgp 1.2s ease-in-out infinite;-webkit-text-fill-color:initial}
+@keyframes vgl{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes vgb{50%{box-shadow:0 0 16px #e3b56a40}}
+@keyframes vgp{50%{opacity:.35;transform:scale(.7)}}
+/* أيقونات الخطوات: مربعات مدوّرة بحدّ رفيع (مرجع كلاود) بدل الدوائر */
+.tn:not(.dot) .nd{width:26px;height:26px;border-radius:8px;inset-inline-start:-35px;top:3px}
+.tn:not(.dot) .nd svg{width:15px;height:15px}
+.sumv .tn:not(.dot) .nd{width:30px;height:30px;border-radius:9px;inset-inline-start:-37px;top:1px;background:#19191b;border:1.5px solid #46464b}
+.sumv .tn:not(.dot) .nd svg{width:17px;height:17px}
+.tn.run:not(.dot) .nd::after{border-radius:11px}
+.tn.err:not(.dot) .nd{border-color:#f87171}
+/* عدد الأسطر بعد سهم الشريط */
+.rline .rplus{display:inline-flex;gap:6px;font-size:13.5px;font-weight:600;flex:none;direction:ltr}
+.rline .rplus b{font-weight:600}.rplus .pa{color:#6fd08c}.rplus .pd{color:#ef7b7b}
+/* عنوان ورقة الملخص يلتف على سطرين كمرجع كلاود */
+.sumh b{max-width:68%;white-space:normal;text-align:center;line-height:1.28;font-size:18px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* نقطة «انتهت مهمة» الزرقاء */
+.udot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3b82f6;margin-inline-end:9px;vertical-align:middle;box-shadow:0 0 0 3px rgba(59,130,246,.28);flex:none}
+body.hasunread [data-top=drawer]{position:relative}
+body.hasunread [data-top=drawer]::after{content:"";position:absolute;top:7px;inset-inline-end:7px;width:9px;height:9px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 2px var(--bg,#111)}
+
+/* ═══ v3.43 — حركة القلم، صفوف ترمنال أكبر ومتحركة، بطاقة ملف جديدة، سطر الشرح الحي ═══ */
+/* القلم يكتب أثناء التعديل */
+@keyframes penw{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-1.5px,1px) rotate(-14deg)}45%{transform:translate(1.5px,-.5px) rotate(9deg)}70%{transform:translate(-1px,.5px) rotate(-10deg)}}
+@keyframes penline{0%{transform:scaleX(0);opacity:.9}70%{transform:scaleX(1);opacity:.9}100%{transform:scaleX(1);opacity:0}}
+.tn.kd.run .nd svg{transform-origin:25% 80%;animation:penw .85s ease-in-out infinite}
+.tn.kd.run .nd::before{content:'';position:absolute;left:50%;bottom:3px;width:12px;height:1.5px;margin-left:-6px;border-radius:2px;background:var(--k);transform-origin:left;animation:penline .85s ease-out infinite}
+/* بطاقة الملف: شارة بزاوية مطويّة + حالة بأيقونة */
+@keyframes fcin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fcshine{from{transform:translateX(-120%)}to{transform:translateX(260%)}}
+@keyframes fcpen{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}60%{transform:rotate(12deg)}}
+@keyframes fcpop{0%{transform:scale(.4) rotate(-90deg)}70%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
+.sumv .srow .fmini{position:relative;overflow:hidden;gap:12px;margin-top:10px;padding:11px 14px 11px 16px;border:1px solid color-mix(in srgb,var(--fk,#9aa0a6) 38%,#2c2c30);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--fk,#9aa0a6) 13%,#1b1b1e),#151517 70%);box-shadow:0 6px 18px -10px #000;animation:fcin .38s cubic-bezier(.2,.85,.25,1) both}
+.fmini::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--fk,#9aa0a6)}
+.fmini::after{content:'';position:absolute;inset-block:0;width:38%;background:linear-gradient(100deg,transparent,#ffffff14,transparent);animation:fcshine 1.1s .25s ease-out 1 both;pointer-events:none}
+.fmini .fx{position:relative;display:grid;place-items:center;width:42px;height:48px;padding:0!important;border-radius:6px 14px 6px 6px!important;border:1.5px solid color-mix(in srgb,var(--fk,#9aa0a6) 55%,transparent)!important;background:color-mix(in srgb,var(--fk,#9aa0a6) 16%,#101012)!important;color:var(--fk,#9aa0a6)!important;overflow:hidden}
+.fmini .fx em{font:700 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:.04em;margin-top:8px}
+.fmini .fx .fold{position:absolute;top:0;right:0;width:13px;height:13px;background:linear-gradient(225deg,#151517 50%,color-mix(in srgb,var(--fk,#9aa0a6) 60%,#000) 50%);border-bottom-left-radius:5px}
+.fmini .fmb b{font-size:15px}
+.fmini .fmb small{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.fmini .fst{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 6px;border-radius:999px;font-weight:600;letter-spacing:.01em}
+.fmini.new .fst{color:#7fdc98;background:#7fdc9818}
+.fmini.ed .fst{color:#e3b56a;background:#e3b56a18}
+.fmini .fst svg{width:12px;height:12px}
+.fmini.new .fst svg{animation:fcpop .5s .35s cubic-bezier(.3,1.5,.5,1) both}
+.fmini.ed .fst svg{transform-origin:25% 80%;animation:fcpen .9s .4s ease-in-out 2}
+.fmini .fln{color:#8d8d92}
+.fmini .fpl,.fmini .fmi{font-size:13px}
+/* صفوف الترمنال: أكبر، بخط أحادي، ومؤشر يومض أثناء التشغيل */
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes kcglow{0%,100%{box-shadow:0 0 0 0 #e3a04f00,inset 0 0 0 0 #e3a04f00}50%{box-shadow:0 0 16px -2px #e3a04f55,inset 0 0 14px -6px #e3a04f40}}
+@keyframes kcscan{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes kcin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.sumv .tn.kc .srow{padding:13px 16px;border-radius:16px;background:#121214;border:1px solid #2e2e33;font:600 15.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;gap:10px;animation:kcin .3s ease-out both;transition:border-color .25s,background .25s}
+.sumv .tn.kc .srow::before{content:'$';flex:none;color:#e3a04f;font-weight:700}
+.sumv .tn.kc.done .srow::before{color:#7fdc98}
+.sumv .tn.kc .srow>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sumv .tn.kc.run .srow{border-color:#e3a04f66;background:linear-gradient(100deg,#121214 30%,#1c1710 50%,#121214 70%) 0 0/300% 100%;animation:kcin .3s ease-out both,kcglow 1.8s ease-in-out infinite,kcscan 2.4s linear infinite}
+.sumv .tn.kc.run .srow::after{content:'';flex:none;width:8px;height:18px;border-radius:2px;background:#e3a04f;animation:caret .9s steps(1) infinite}
+.sumv .tn.kc.done .srow::after{content:'✓';flex:none;color:#7fdc98;font-weight:700;animation:fcpop .4s cubic-bezier(.3,1.5,.5,1) both}
+.sumv .tn.kc .nd{width:28px;height:28px;top:9px}
+.sumv .tn.kc .nd svg{width:15px;height:15px}
+.sumv .tn.kc{padding-bottom:12px}
+/* سطر الشرح المتبدّل على الشريط */
+@keyframes sayin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.rline.live .rot.saying{display:inline-block;animation:sayin .35s ease-out both;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.tn.kd.run .nd svg,.tn.kd.run .nd::before,.fmini,.fmini::after,.fmini .fst svg,.sumv .tn.kc .srow,.sumv .tn.kc.run .srow::after,.rline.live .rot.saying{animation:none!important}}
+
+/* v3.43 — لوحة المهمة لغير المشتركين: رسوم متحركة متكررة */
+.tp-ico{animation:tpico 3s ease-in-out infinite}
+@keyframes tpico{50%{transform:translateY(-3px);box-shadow:0 0 18px #e3b56a44}}
+.tp-hero{width:270px;height:270px}
+.tp-hero span.core{position:relative;width:96px;height:96px;z-index:2;animation:tpbreath 3.2s ease-in-out infinite}
+@keyframes tpbreath{50%{transform:scale(1.07);box-shadow:0 0 56px #e3a95a99}}
+.tp-hero i{inset:40px}
+.tp-hero i:nth-of-type(3){animation-delay:.75s}
+.tp-sat{position:absolute;inset:0;animation:tprot 16s linear infinite;pointer-events:none}
+.tp-sat b{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1*var(--a)))}
+.tp-sat b span{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;background:#2a2218;border:1px solid #e3b56a55;color:#e3c48c;box-shadow:0 4px 16px -4px #000;animation:tprot 16s linear infinite reverse}
+@keyframes tprot{to{transform:rotate(360deg)}}
+.tp-hero::before{content:'';position:absolute;inset:18px;border-radius:50%;border:1px dashed #e3b56a33}
+/* قائمة تتقدّم: شريط تقدّم + علامات تُرسم بالتتابع بشكل متكرر */
+.tp-list{position:relative;gap:14px;padding:16px}
+.tp-pb{height:5px;border-radius:5px;background:#ffffff14;overflow:hidden}
+.tp-pb i{display:block;height:100%;width:100%;border-radius:5px;background:linear-gradient(90deg,#b98b4a,#f2d9a8);transform-origin:left;animation:tppb 6.4s linear infinite}
+[dir=rtl] .tp-pb i,.tp-list:dir(rtl) .tp-pb i{transform-origin:right}
+@keyframes tppb{0%{transform:scaleX(0)}88%,100%{transform:scaleX(1)}}
+.tp-st2{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff33;display:grid;place-items:center;position:relative;flex:none;animation:tpst2 6.4s var(--d) infinite both}
+.tp-st2 b{opacity:0;color:#1b1712;display:grid;animation:tpck2 6.4s var(--d) infinite both}
+.tp-st2 .sp{position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:#e3b56a;opacity:0;animation:tpsp2 6.4s var(--d) infinite both}
+.tp-row em{animation:tptx 6.4s var(--d) infinite both;font-style:normal}
+@keyframes tpst2{0%,4%{background:transparent;border-color:#ffffff33}8%,18%{background:transparent;border-color:#e3b56a88}22%,90%{background:#e3b56a;border-color:#e3b56a}96%,100%{background:transparent;border-color:#ffffff33}}
+@keyframes tpck2{0%,18%{opacity:0;transform:scale(.3)}24%{opacity:1;transform:scale(1.25)}28%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes tpsp2{0%,4%{opacity:0;transform:rotate(0)}8%{opacity:1}18%{opacity:1;transform:rotate(540deg)}20%,100%{opacity:0;transform:rotate(540deg)}}
+@keyframes tptx{0%,4%{opacity:.5}12%,90%{opacity:1}96%,100%{opacity:.5}}
+/* شبكة الأدوات: موجة تتحرك بين الأيقونات */
+.tp-ic span{animation:tpwave 3s var(--w) ease-in-out infinite;position:relative}
+@keyframes tpwave{0%,60%,100%{transform:none;border-color:#ffffff14;box-shadow:0 0 0 0 #e3b56a00}25%{transform:translateY(-7px) scale(1.1);border-color:#e3b56acc;box-shadow:0 10px 22px -8px #e3b56a88;background:#e3b56a22}}
+/* نافذة طرفية تكتب سطورها وتتحقق وتصلح */
+.tp-term{width:100%;border-radius:16px;background:#0e0e10;border:1px solid #ffffff16;overflow:hidden;box-shadow:0 18px 40px -18px #000}
+.tp-tb{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#1a1a1d;border-bottom:1px solid #ffffff0d}
+.tp-tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.tp-tb i:nth-child(2){background:#febc2e}.tp-tb i:nth-child(3){background:#28c840}
+.tp-tb span{margin-inline-start:auto;margin-inline-end:auto;font:12px ui-monospace,Menlo,monospace;color:#8d8d92}
+.tp-tbody{position:relative;padding:16px 16px 20px;font:600 14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6e6ea;min-height:178px;text-align:left}
+.tp-tbody .tq{opacity:0;white-space:nowrap;margin-bottom:7px;animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:both}
+.tp-tbody .tb-bad{color:#ff7b7b}.tp-tbody .tb-ok{color:#7fdc98}.tp-tbody .tb-ed{color:#e3b56a}
+.tp-cur{display:inline-block;width:8px;height:16px;background:#e3b56a;vertical-align:-3px;animation:caret .9s steps(1) infinite}
+@keyframes tpl1{0%,2%{opacity:0;clip-path:inset(0 100% 0 0)}3%{opacity:1;clip-path:inset(0 100% 0 0)}13%,92%{opacity:1;clip-path:inset(0 0 0 0)}97%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+.tp-tbody .tq{}.tp-tbody .tq1{animation-name:tpl1}
+@keyframes tpl2{0%,16%{opacity:0;clip-path:inset(0 100% 0 0)}17%{opacity:1;clip-path:inset(0 100% 0 0)}27%,92%{opacity:1;clip-path:inset(0 0 0 0)}97%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+.tp-tbody .tq{}.tp-tbody .tq2{animation-name:tpl2}
+@keyframes tpl3{0%,30%{opacity:0;clip-path:inset(0 100% 0 0)}31%{opacity:1;clip-path:inset(0 100% 0 0)}41%,92%{opacity:1;clip-path:inset(0 0 0 0)}97%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+.tp-tbody .tq{}.tp-tbody .tq3{animation-name:tpl3}
+@keyframes tpl4{0%,44%{opacity:0;clip-path:inset(0 100% 0 0)}45%{opacity:1;clip-path:inset(0 100% 0 0)}55%,92%{opacity:1;clip-path:inset(0 0 0 0)}97%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+.tp-tbody .tq{}.tp-tbody .tq4{animation-name:tpl4}
+@keyframes tpl5{0%,58%{opacity:0;clip-path:inset(0 100% 0 0)}59%{opacity:1;clip-path:inset(0 100% 0 0)}69%,92%{opacity:1;clip-path:inset(0 0 0 0)}97%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+.tp-tbody .tq{}.tp-tbody .tq5{animation-name:tpl5}
+@media (prefers-reduced-motion:reduce){.tp-sat,.tp-sat b span,.tp-ico,.tp-hero span.core,.tp-pb i,.tp-st2,.tp-st2 b,.tp-st2 .sp,.tp-row em,.tp-ic span,.tp-tbody .tq{animation:none!important}.tp-tbody .tq{opacity:1}.tp-st2{background:#e3b56a}.tp-st2 b{opacity:1}}
+.tp-pg:not(.on) .tp-vis *,.tp-pg:not(.on) .tp-vis *::before,.tp-pg:not(.on) .tp-vis *::after{animation:none!important}
+
+/* أدوات الوكيل: لكل أداة حركتها الداخلية الخاصة (مرتّبة وهادئة) */
+@keyframes ik-term{0%,100%{transform:translateX(0)}30%{transform:translateX(2.5px)}60%{transform:translateX(-1px)}}
+@keyframes ik-doc{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-2px) scaleY(1.07)}70%{transform:translateY(1px) scaleY(.96)}}
+@keyframes ik-search{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-3px) rotate(10deg)}50%{transform:translate(0,-5px) rotate(0)}75%{transform:translate(-3px,-2px) rotate(-10deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes ik-globe{from{transform:perspective(120px) rotateY(0)}to{transform:perspective(120px) rotateY(360deg)}}
+@keyframes ik-cam{0%,70%,100%{transform:scale(1)}78%{transform:scale(.82)}88%{transform:scale(1.12)}}
+@keyframes ik-flash{0%,72%,100%{opacity:0}78%{opacity:.85}92%{opacity:0}}
+@keyframes ik-img{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(-6deg)}}
+@keyframes ik-code{0%,100%{transform:scaleX(1)}35%{transform:scaleX(.78)}70%{transform:scaleX(1.12)}}
+@keyframes ik-bolt{0%,100%{transform:scale(1);opacity:1}10%{opacity:.4}18%{opacity:1;transform:scale(1.2)}30%{opacity:.6}45%{opacity:1;transform:scale(1)}}
+.tp-pg.on .tp-ic span{animation:none;position:relative;overflow:hidden}
+.tp-pg.on .tp-ic span::before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,#e3b56a33 85%,transparent);animation:tprot 3.4s linear infinite;animation-delay:var(--w)}
+.tp-pg.on .tp-ic span::after{content:'';position:absolute;inset:1px;border-radius:13px;background:#241d14}
+.tp-pg.on .tp-ic span svg{position:relative;z-index:2}
+.tp-pg.on .tp-ic[data-k=term] span svg{animation:ik-term 1.5s steps(3) infinite}
+.tp-pg.on .tp-ic[data-k=doc] span svg{transform-origin:50% 100%;animation:ik-doc 2s ease-in-out infinite}
+.tp-pg.on .tp-ic[data-k=search] span svg{animation:ik-search 2.6s ease-in-out infinite}
+.tp-pg.on .tp-ic[data-k=globe] span svg{animation:ik-globe 4s linear infinite}
+.tp-pg.on .tp-ic[data-k=camera] span svg{animation:ik-cam 2.8s ease-in-out infinite}
+.tp-pg.on .tp-ic[data-k=camera] span i{position:absolute;inset:0;z-index:3;background:#fff;border-radius:inherit;animation:ik-flash 2.8s infinite;pointer-events:none}
+.tp-pg.on .tp-ic[data-k=imgplus] span svg{animation:ik-img 2.4s ease-in-out infinite}
+.tp-pg.on .tp-ic[data-k=code] span svg{animation:ik-code 1.8s ease-in-out infinite}
+.tp-pg.on .tp-ic[data-k=bolt] span svg{animation:ik-bolt 1.6s linear infinite}
+.tp-ic small{transition:color .3s}
+@media (prefers-reduced-motion:reduce){.tp-pg .tp-ic span svg,.tp-pg .tp-ic span::before,.tp-pg .tp-ic span i{animation:none!important}}
+
+/* خط الاتصال: يصل الأدوات التي تعمل معًا فقط، ولا يمرّ عبر سطور التفكير (نقطة بلا خط) */
+
+
+
+
+
+/* صف المهام في الملخص */
+.tn.kt{--k:#7fdc98}
+.tn.kt .nd{color:#7fdc98;border-color:#7fdc9866}
+.sumv .tkrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.sumv .tkrow .sw{flex:1 1 auto}
+.tkcur{flex:1 1 100%;order:3;font-weight:400;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkp{flex:1 1 100%;order:4;height:4px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:4px}
+.tkp i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#4aa86a,#7fdc98);transition:width .5s ease}
+.tkl{display:flex;flex-direction:column;gap:8px}
+.tki{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;font-size:15px}
+.tkc{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #ffffff3a;display:grid;place-items:center;color:#10231a}
+.tki.done .tkc{background:#7fdc98;border-color:#7fdc98;animation:fcpop .4s cubic-bezier(.3,1.5,.5,1) both}
+.tki.done .tkt{color:var(--muted);text-decoration:line-through;text-decoration-color:#ffffff33}
+.tki.doing{border-color:#e3a04f66;background:#e3a04f10}
+.tki.doing .tkc{border-color:#e3a04f;border-top-color:transparent;animation:tprot 1s linear infinite}
+
+/* ═══ v3.45 — قائمة «+» الجديدة وشرائح الأوضاع وأزرار أصغر ═══ */
+/* الأزرار أصغر وأرجع للخلف قليلًا */
+#app #attach,#app.agent #attach,#app:not(.agent) #attach,#app .cbox:not(.open) #attach{width:32px!important;height:32px!important;border-radius:50%!important;background:#ffffff12!important;color:#d9d9dc;flex:none;display:grid;place-items:center}
+#app #attach svg{width:17px!important;height:17px!important}
+#app .send,#app.agent .send,#app:not(.agent) .send,#app .cbox:not(.open) .send{width:34px!important;height:34px!important}
+#app .send svg{width:17px;height:17px}
+#app .crow{gap:6px!important;min-height:38px;margin-top:2px}
+#app .mchip{height:30px!important;padding:0 8px!important;border-radius:10px!important;font-size:13px!important;gap:4px}
+#app .mchip small{font-size:11.5px;opacity:.7}
+#app .actl .asel{width:30px;height:30px}
+.cbox{padding-bottom:6px}
+/* زر التفكير العميق القديم: صار مفتاحًا داخل قائمة + */
+#app .pills{display:none!important}
+/* شريحة الوضع تحت الصندوق بجانب + */
+.mdchip{order:1;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 10px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;color:#9db8ff;background:#3a5ccf26;border:1px solid #5b7dea55;max-width:46%;white-space:nowrap;animation:mdpop .26s cubic-bezier(.3,1.4,.5,1) both;-webkit-tap-highlight-color:transparent}
+.mdchip[hidden]{display:none}
+.mdchip b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.mdchip svg{width:15px;height:15px;flex:none}
+.mdchip[data-m=w]{color:#8fe3b0;background:#2f9e5b22;border-color:#4fc47c55}
+.mdchip[data-m=i]{color:#d6a8ff;background:#8d4fe024;border-color:#a56cf055}
+.mdchip.lk{padding-inline:10px}
+.mdchip .mx{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ffffff1c;margin-inline-start:2px}
+.mdchip .mx svg{width:11px;height:11px}
+@keyframes mdpop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* قائمة + : صفوف ثابتة بنمط Qwen */
+.pmenu.wide{padding:6px;border-radius:18px}
+.pmenu .mrow{padding:9px 10px;gap:12px;align-items:center}
+.pmenu .mrow>svg{flex:none;opacity:.85}
+.pmenu .mrow .mt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;text-align:start}
+.pmenu .mrow .mt b{font-weight:600;font-size:15px}
+.pmenu .mrow .mt small{font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmenu .mrow.dis{opacity:.42}
+.pmenu .mrow.on .mt b{color:#9db8ff}
+.pmenu .mrow .lkb,.mk-row .lkb{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e3b56a22;color:#e3c48c;margin-inline-start:6px}
+.pmenu .mrow .tg{margin-inline-start:auto;flex:none;width:38px;height:22px;border-radius:999px;background:#ffffff26;position:relative;transition:background .2s}
+.pmenu .mrow .tg::after{content:'';position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.pmenu .mrow .tg.on{background:#5b7dea}
+.pmenu .mrow .tg.on::after{transform:translateX(-16px)}
+html[dir=ltr] .pmenu .mrow .tg.on::after{transform:translateX(16px)}
+.pmenu hr{margin:4px 8px}
+@media (prefers-reduced-motion:reduce){.mdchip{animation:none}}
+
+/* ═══ v3.45 — بلا حلقات تدور على حواف الأيقونات، وأمر الطرفية سطر مكتوب بوهج يروح ويرجع ═══ */
+.tn.run .nd::after,.tn.dot.run .nd::after,.sumv .tn.run .nd::after,.sumv .tn.run.kd .nd::after,.sumv .tn.run.kg .nd::after,.tn.run:not(.dot) .nd::after{display:none!important;content:none!important;animation:none!important;border:0!important}
+.sumv .tn.kc .srow,.sumv .tn.kc.run .srow{padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:500 15px/1.6 inherit!important;font-family:inherit!important;direction:rtl;text-align:start;gap:8px;animation:kcin .3s ease-out both!important}
+.sumv .tn.kc .srow::before,.sumv .tn.kc .srow::after,.sumv .tn.kc.done .srow::before,.sumv .tn.kc.done .srow::after,.sumv .tn.kc.run .srow::after{content:none!important;display:none!important}
+.sumv .tn.kc .srow>span:first-child{color:#cfcfd4;direction:auto;unicode-bidi:plaintext}
+.sumv .tn.kc.run .srow>span:first-child{color:transparent;background:linear-gradient(100deg,#7d7d85 0%,#7d7d85 38%,#ffffff 50%,#7d7d85 62%,#7d7d85 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;animation:kcgo 1.9s ease-in-out infinite alternate}
+@keyframes kcgo{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sumv .tn.kc.run .srow>span:first-child{animation:none;color:#cfcfd4;background:none}}
+
+/* عارض الكود: أرقام أسطر ثابتة + تلوين */
+.fv-code{display:flex;gap:0;align-items:flex-start;padding:14px 0!important;overflow:auto}
+.fv-code .fv-gut{position:sticky;inset-inline-start:0;left:0;flex:none;min-width:2.9em;padding:0 12px 0 14px;text-align:right;color:#5d5f68;background:#141416;border-right:1px solid #26272b;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums}
+.fv-code code{display:block;padding:0 16px;flex:1 0 auto;white-space:pre}
+
+/* ═══ v3.45b — صندوق الإدخال بصفّين دائمًا (إدخال فوق، وأزرار ونموذج تحت) في كل الأوضاع ═══ */
+#app#app .cbox,#app#app .cbox:not(.open),#app#app.home .cbox,#app#app.agent .cbox{display:block!important;height:auto!important;min-height:0!important;padding:10px 12px 8px!important;border-radius:26px!important;cursor:auto;gap:0}
+#app#app .cbox textarea,#app#app .cbox:not(.open) textarea{display:block;width:100%!important;flex:none!important;min-height:44px;max-height:38vh;padding:4px 4px 2px!important;font-size:16px;line-height:1.65}
+#app#app .cbox .crow,#app#app .cbox:not(.open) .crow{display:flex!important;align-items:center;gap:6px!important;margin:4px 0 0!important;min-height:36px;flex-wrap:nowrap}
+#app#app .crow #attach{order:1}
+#app#app .crow #mdchip{order:2}
+#app#app .crow .actl{order:3}
+#app#app .crow .mchip{order:5;margin-inline-start:auto;display:inline-flex!important;align-items:center;max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:1px solid #ffffff1f;background:#ffffff0d;color:#e4e4e8}
+#app#app .crow #mic{order:6}
+#app#app .crow #send{order:9}
+#app#app .crow .ib,#app#app .crow #send{width:34px!important;height:34px!important;border-radius:50%!important;flex:none}
+#app#app .crow #attach{border:1px solid #ffffff1f;background:transparent!important}
+#app#app .crow #mic{background:transparent;border:1px solid #ffffff1f}
+#app#app .crow .pills{display:none!important}
+#app#app .cbox .mdchip{max-width:52%;flex:0 1 auto;min-width:0}
+#app#app .cbox .mdchip b{display:block;max-width:100%}
+#app#app .cbox .mdchip{flex:none!important;max-width:none!important;min-width:max-content!important;display:inline-flex}
+#app#app .cbox .mdchip b{display:inline;max-width:none;overflow:visible}
+#app#app .crow .mchip{flex:0 1 auto!important;min-width:0!important}
+#app#app .crow .mchip small{display:none}
+#app#app .cbox .mdchip{height:30px;padding:0 5px 0 10px;gap:5px;font-size:13px!important}
+#app#app .cbox .mdchip b{font-size:13px}
+#app#app .cbox .mdchip svg{width:14px;height:14px}
+#app#app .crow .mchip{padding:0 10px!important;font-size:13px!important;height:32px!important}
+#app#app .crow{gap:5px!important}
+#app#app .crow #mdchip:not([hidden])~#mic{display:none!important}
+
+/* ═══ وضع تطوير الويب — صفوف مسطّحة صغيرة على اليسار كما في Qwen ═══ */
+.wk{margin:0}
+.wk .wrow{display:flex;direction:ltr;align-items:center;justify-content:flex-start;gap:9px;width:100%;padding:7px 0;margin:0;background:none;border:0;color:#a2a2aa;font-family:inherit;font-size:14.5px;line-height:1.5;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wk div.wrow{cursor:default}
+.wk .wic{display:grid;place-items:center;flex:none;color:#8d8d96}
+.wk .wic svg{width:16px;height:16px}
+.wk .wt{unicode-bidi:plaintext;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk .wch{display:grid;place-items:center;color:#7b7b84;transition:transform .2s}
+.wk .wch svg{width:13px;height:13px}
+.wk .wch.open{transform:rotate(90deg)}
+.wk .wrow.err .wt{color:#e0837b}
+.wk .wbox{margin:2px 0 8px;padding:12px 14px;border-radius:14px;background:#1d1d20;border:1px solid #2b2b30;color:#b4b4bc;font-size:14px;line-height:1.75;max-height:260px;overflow:auto;white-space:normal}
+.amsg .say.ans{margin:6px 0}
+
+/* ═══ v3.48 — قائمة جانبية أصغر وأرقّ، وتحية الصفحة الرئيسية بمسافة مريحة ═══ */
+:root{--dw:min(66vw,276px)!important}
+body.dopen #app{border-radius:28px}
+.dtop{padding:max(14px,env(safe-area-inset-top)) 14px 0}
+.dbrand{font-size:21px!important;gap:8px;padding:4px 4px 8px}
+.dbrand svg.mk{width:26px;height:26px}
+.drawer .libbtn{padding:9px 10px!important;font-size:14.5px!important;border-radius:12px;gap:10px}
+.drawer .libbtn svg{width:19px;height:19px}
+.dsep{margin:8px 16px 4px}
+.drawer .lst{padding:0 10px 10px}
+.drawer .grp{font-size:11.5px!important;padding:10px 8px 4px}
+.drawer .convo .c{font-size:14px!important;padding:9px 10px!important;border-radius:10px}
+.drawer .convo.cur{background:#1b1b1d}
+.dfoot{gap:8px;padding:8px 12px max(14px,env(safe-area-inset-bottom))}
+.dfb{width:42px;height:42px}
+.dfb svg{width:19px;height:19px}
+.dsrch{height:42px;padding:0 14px;gap:6px}
+.dsrch input{font-size:14.5px}
+.dsrch svg{width:17px;height:17px}
+#app.home #chat{padding-bottom:30px!important}
+.pmenu .mrow{padding:6px 8px!important;gap:10px!important;border-radius:12px!important;border:0!important;box-shadow:none!important;background:none}
+.pmenu .mrow:active,.pmenu .mrow:hover{background:#ffffff0e}
+.pmenu .mrow>svg{width:30px!important;height:30px!important;padding:6px;border-radius:50%;background:#ffffff10;box-sizing:border-box;flex:none}
+.pmenu .mrow .mt b{font-size:14.5px!important}
+.pmenu .mrow .mt small{font-size:11.5px!important}
+.pmenu .mrow .tg{width:34px;height:20px}
+.pmenu .mrow .tg::after{width:16px;height:16px}
+.pmenu .mrow .tg.on::after{transform:translateX(-14px)}
+
+/* ═══ v3.48 — ملخص بمحاذاة موحّدة ═══ */
+.rblock .rline.run:not(.rthk){border-color:#34343a}
+/* الملخص: عناوين الصفوف بمحاذاة وخط موحّدين */
+.sumv .tn .tb .srow>.tt,.sumv .tn .tb .srow>.sw{unicode-bidi:isolate!important;direction:rtl;text-align:right;display:block;font-weight:500!important;font-size:15.5px;color:#e8e8ec}
+.sumv .tn:not(.dot) .tb{font-weight:500;color:#e8e8ec}
+.sumv .tn.kc .srow>span:first-child{unicode-bidi:isolate!important}
+.sumv .tn.dot .tb{font-size:15px;color:#c9c9cf}
+.sumh b{font-size:16.5px!important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:plaintext;max-width:calc(100% - 56px);display:block;text-align:center}
+
+/* ═══ v3.49 — نظام تصميم موحّد لشريط الكتابة + الشات في الأسفل + قائمة + مدمجة + شخصية الوكيل ═══ */
+:root{--cb-bg:#1d1d20;--cb-line:#ffffff14;--cb-line2:#ffffff2e;--cb-gold:#ecd7b3;--cb-ink:#17171a}
+/* الشات للأسفل: الترحيب في المساحة العليا والشريط ملتصق بالأسفل */
+#app#app#app.home{justify-content:flex-start!important;padding-bottom:0!important}
+#app#app#app.home #chatwrap{flex:1 1 0!important;align-items:center!important;justify-content:center}
+#app#app.home::after{display:none!important}
+#app#app.home #chat{padding:0 18px 12px!important}
+#app#app .composer,#app#app.home .composer,#app#app:not(.home) .composer{padding:0 12px calc(10px + env(safe-area-inset-bottom))!important;margin-top:0}
+/* البطاقة */
+#app#app#app .cbox,#app#app#app.home .cbox,#app#app#app.agent .cbox{background:linear-gradient(180deg,#212125,#1b1b1e)!important;border:1px solid var(--cb-line)!important;border-radius:28px!important;padding:12px 12px 10px!important;box-shadow:0 10px 32px #0007,inset 0 1px 0 #ffffff0a;transition:border-color .18s,box-shadow .18s}
+#app#app#app .cbox:focus-within{border-color:var(--cb-line2)!important;box-shadow:0 10px 36px #000a,0 0 0 4px #ecd7b312,inset 0 1px 0 #ffffff0d}
+#app#app#app .cbox textarea{font-size:16.5px!important;line-height:1.7;min-height:48px!important;padding:6px 8px 4px!important;color:#f1f1f4}
+#app#app#app .cbox textarea::placeholder{color:#7d7d86;opacity:1}
+#app#app#app .cbox .crow{margin:6px 0 0!important;gap:8px!important;min-height:38px}
+/* الأزرار: دوائر 36px بنفس اللغة */
+#app#app#app .crow #attach,#app#app#app .crow #mic{width:36px!important;height:36px!important;border-radius:50%!important;border:0!important;background:#ffffff10!important;color:#e6e6ea;transition:background .15s,transform .12s}
+#app#app#app .crow #attach:active,#app#app#app .crow #mic:active{transform:scale(.92);background:#ffffff1c!important}
+#app#app#app .crow #attach svg{width:19px!important;height:19px!important}
+#app#app#app .crow #send{width:38px!important;height:38px!important;border-radius:50%!important;background:var(--cb-gold)!important;color:var(--cb-ink)!important;box-shadow:0 4px 14px #ecd7b32e;transition:transform .15s,background .15s,box-shadow .15s}
+#app#app#app .crow #send:active{transform:scale(.9)}
+#app#app#app .crow #send.dim{background:#ffffff0e!important;color:#6b6b73!important;box-shadow:none}
+#app#app#app .crow #send svg{width:19px;height:19px}
+/* شريحة النموذج: كبسولة هادئة مع سهم */
+#app#app#app .crow .mchip{height:34px!important;border-radius:17px!important;border:0!important;background:#ffffff0f!important;color:#e6e6ea!important;padding:0 8px 0 12px!important;font-size:13.5px!important;font-weight:500;gap:6px;transition:background .15s}
+#app#app#app .crow .mchip:active{background:#ffffff1c!important}
+#app#app#app .crow .mchip::after{content:"";width:6px;height:6px;border-right:1.8px solid #9a9aa3;border-bottom:1.8px solid #9a9aa3;transform:rotate(45deg) translateY(-2px);flex:none;margin-inline-start:2px}
+/* شريحة الوضع: ملوّنة بلطف، ولا تظهر فارغة أبدًا */
+#mdchip[hidden],#app#app#app .cbox .mdchip[hidden]{display:none!important}
+#app#app#app .cbox .mdchip{height:34px;border-radius:17px;padding:0 6px 0 12px;font-size:13px!important;font-weight:600}
+/* ═ قائمة «+»: مدمجة ومثبتة قرب الزر ═ */
+body .pmenu.wide,body#b .pmenu.wide{left:auto!important;width:min(296px,calc(100vw - 24px))!important;max-width:none;max-height:min(62vh,430px);padding:6px;border-radius:20px;transform-origin:bottom right;animation:pmpop .16s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 18px 48px #000b,0 0 0 1px #ffffff12}
+@keyframes pmpop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+.pmenu.wide .mrow{padding:7px 8px!important}
+/* ═ شخصية الوكيل: رسمة دائرية بذيل مثلث صغير وعينين بلا خلفية، تلفّ رأسها يمينًا ويسارًا في مكانها ═ */
+.mascot{display:flex;justify-content:flex-start;height:46px;margin:8px 0 2px;position:relative;pointer-events:none;direction:ltr}
+.mascot svg{width:42px;height:42px;overflow:visible;fill:none;stroke:none}
+.mascot .hw{transform-box:fill-box;transform-origin:50% 92%;animation:mc-turn 2.6s ease-in-out infinite}
+.mascot .bd{fill:#f0dfbd;filter:drop-shadow(0 0 5px #e3a04f55)}
+.mascot .ew{fill:#26221b}
+.mascot .ey{transform-box:fill-box;transform-origin:center;animation:mc-blink 4.2s infinite,mc-look 2.6s ease-in-out infinite}
+@keyframes mc-turn{0%,100%{transform:rotate(-11deg) translateX(-2.5px)}50%{transform:rotate(11deg) translateX(2.5px)}}
+@keyframes mc-look{0%,100%{translate:-1.6px 0}50%{translate:1.6px 0}}
+@keyframes mc-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.mascot .hw,.mascot .ey{animation:none}}
+/* بطاقة الملف: أيقونة مربعة كاملة غير مقصوصة */
+#app#app .fcard{min-height:84px;padding:0 14px 0 10px;align-items:center;margin:10px 0}
+#app#app .fcard .fic{align-self:center;width:54px;height:54px;margin:0!important;border-radius:15px;border:1.5px solid #77562a!important}
+#app#app .fcard .fic svg{width:28px;height:28px}
+#app#app .fcard .fic .fbadge{top:-5px;inset-inline-end:-5px}
+#app#app .fcard .fmeta{padding:12px 14px;gap:4px}
+#app#app .fcard .fic .fbadge{width:18px;height:18px;display:grid;place-items:center}
+#app#app .fcard .fic .fbadge svg{width:11px!important;height:11px!important}
+
+/* ═══ v3.52 — خط الاتصال يظهر فقط عند تنفيذ مهمتين أو أكثر معًا، متوهّجًا ═══ */
+
+
+
+#app#app .tl2.par .tn.run .nd,.sump .tl2.par .tn.run .nd{box-shadow:0 0 0 3px #e3a04f1f,0 0 14px #e3a04fa6}
+@keyframes parglow{from{filter:brightness(.75)}to{filter:brightness(1.5)}}
+@media (prefers-reduced-motion:reduce){}
+/* وضع الويب: شريط واحد قابل للفتح يضم التفكير والبحث والكتابة */
+.wk .wgrp{margin:0 0 6px;padding:2px 12px 4px 0;border-inline-start:2px solid #2b2b30;margin-inline-start:7px;animation:wgin .18s ease-out}
+.wk .wgrp .wk .wrow{padding:5px 0;font-size:14px}
+.wk .wgrp .say{font-size:14px;color:#b4b4bc;margin:3px 0}
+@keyframes wgin{from{opacity:0;transform:translateY(-4px)}}
+/* قائمة النماذج المجانية */
+.mmenu.mk.sub.freepop{width:min(calc(100vw - 20px),360px)!important;left:10px!important;overflow-y:auto}
+.freepop .mk-q{position:sticky;top:0;z-index:1;width:100%;box-sizing:border-box;padding:11px 14px;margin-bottom:4px;border-radius:14px;border:1px solid #ffffff1c;background:#1d1d1f;color:inherit;font:inherit;font-size:16px}
+.freepop .mk-prov{padding:10px 12px 4px;font-size:12.5px;color:var(--muted)}
+.freepop .mk-t b{overflow-wrap:anywhere}
+
+/* ═══ خط الاتصال: قطعة واحدة متصلة، فقط بين مهمتين تعملان معًا ═══
+   مراكز كل العُقد على المحور نفسه (-22px)؛ القطعة تبدأ من مركز العقدة وتنتهي عند مركز التالية. */
+.tn{--nc:16px}
+.tn:not(.dot).run:has(+.tn.run:not(.dot))::before{content:'';position:absolute;inset-inline-start:-23px;top:var(--nc);height:100%;width:2px;border-radius:2px;background:#d9b45a;box-shadow:0 0 8px #d9b45a99;pointer-events:none}
+/* عنوان كل صف على مستوى مركز أيقونته تمامًا */
+.sumb .sumv .tn{padding:4px 0 10px}
+.sumb .sumv .tn:not(.dot) .nd{width:28px;height:28px;top:2px;inset-inline-start:-36px}
+.sumb .sumv .tn .srow{margin:0;min-height:24px;align-items:center}
+.sumb .sumv .tn .tb,.sumb .sumv .tn .tb .srow>span{line-height:24px}
+.sumb .sumv .tn .tb .srow>.shim,.sumb .sumv .tn .tb .srow>.tt,.sumb .sumv .tn .tb .srow>.sw{font-size:15.5px!important}
+.rline:not(.live) .rl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn:not(.dot) .nd{z-index:1}
+/* لا قفزات في القياس عند تغيّر الحالة */
+#app#app .sumv .tn.dot.run .tt,.sump#sump .sumv .tn.dot.run .tt,.sumb .sumv .tn.dot.run .tt{font-size:15.5px}
+.sumb .sumv .tn.dot .tt{font-size:15px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumb .sumv .tn{min-width:0}.sumb .sumv .tn .tb{min-width:0}
+
+.tx.thk1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--muted)}

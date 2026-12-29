@@ -1,0 +1,54 @@
+/* ألوان الأكواد ونقاط الكتابة وحركة الأيقونات (v3.10)
+   ترتيب التحميل مهم: الطبقات اللاحقة تتقدّم على السابقة (انظر index.html). */
+/* ═══ v3.10: ألوان الأكواد، نقاط الكتابة، حركة أيقونات الأدوات ═══ */
+.tk-k{color:#d9a6ff}.tk-s{color:#9ece6a}.tk-n{color:#ff9e64}.tk-c{color:#6f7585;font-style:italic}.tk-f{color:#7aa2f7}.tk-t{color:#e6c487}.tk-tag{color:#f7768e}.tk-attr{color:#e0af68}.tk-prop{color:#7dcfff}.tk-v{color:#bb9af7}.tk-add{color:#9ece6a;background:#9ece6a14;display:inline-block;width:100%}.tk-del{color:#f7768e;background:#f7768e14;display:inline-block;width:100%}
+.dots{--s:14px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:4px 2px;animation:dtrot 8s cubic-bezier(.65,0,.35,1) infinite}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:var(--blue-soft);animation:dta 8s cubic-bezier(.65,0,.35,1) infinite}
+.dots i:nth-child(2){animation-name:dtb;background:#ecd7b3}.dots i:nth-child(3){animation-name:dtc;background:#bc9970}
+.dots.sm{--s:12px;height:20px;padding:2px;margin-inline-start:4px;vertical-align:middle}.dots.sm i{width:6px;height:6px}
+/* ثلاث نقط: صف ← مثلث يدور ← صف (مثل مؤشر Claude) دون أي تمدد */
+@keyframes dtrot{0%,13%{transform:rotate(0)}34%,72%{transform:rotate(360deg)}73%{transform:rotate(0)}74%,90%{transform:rotate(0)}91%,100%{transform:rotate(-360deg)}}
+@keyframes dta{0%,7%{transform:translate(0,0)}15%,33%{transform:translate(calc(var(--s)*.5),calc(var(--s)*.29))}42%{transform:translate(0,0)}50%,58%{transform:translate(var(--s),calc(var(--s)*-1))}66%{transform:translate(0,0)}74%,89%{transform:translate(calc(var(--s)*.5),calc(var(--s)*-.29))}100%{transform:translate(0,0)}}
+@keyframes dtb{0%,7%{transform:translate(0,0) scale(1)}15%,33%{transform:translate(0,calc(var(--s)*-.57))}42%{transform:translate(0,0) scale(1.25)}50%,58%{transform:translate(0,0) scale(1)}66%{transform:translate(0,0) scale(1.25)}74%,89%{transform:translate(0,calc(var(--s)*.57))}100%{transform:translate(0,0) scale(1)}}
+@keyframes dtc{0%,7%{transform:translate(0,0)}15%,33%{transform:translate(calc(var(--s)*-.5),calc(var(--s)*.29))}42%{transform:translate(0,0)}50%,58%{transform:translate(calc(var(--s)*-1),var(--s))}66%{transform:translate(0,0)}74%,89%{transform:translate(calc(var(--s)*-.5),calc(var(--s)*-.29))}100%{transform:translate(0,0)}}
+.tic{display:inline-flex;align-items:center;justify-content:center;color:var(--blue-soft);flex:none}
+.tic svg,.fic2 svg{display:block}
+.fop .fic2.kb,.fop .fic2.kd,.fop .fic2.kc,.fop .fic2.kg,.wsum .tic{color:var(--blue-soft)}
+.fop.done .fic2{animation:ficpop .45s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes ficpop{from{transform:scale(.55);opacity:.2}to{transform:scale(1);opacity:1}}
+.fop.run .fic2.kb svg,.th.live .tic.kb svg{animation:kbulb 1.6s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes kbulb{0%,100%{filter:drop-shadow(0 0 0 transparent);opacity:.72;transform:rotate(-7deg) scale(.96)}25%{transform:rotate(6deg) scale(1.04)}50%{filter:drop-shadow(0 0 7px #ecd7b3) drop-shadow(0 0 2px #bc9970);opacity:1;transform:rotate(-4deg) scale(1.1)}75%{transform:rotate(5deg) scale(1.03)}}
+.tic svg,.fic2 svg{overflow:visible}
+.rays{opacity:0}
+.fop.run .fic2.kb .rays,.th.live .tic.kb .rays{animation:krays 1.6s ease-in-out infinite;stroke:#ecd7b3}
+.kb .rays path:nth-child(2){animation-delay:.12s}.kb .rays path:nth-child(3){animation-delay:.24s}
+@keyframes krays{0%,20%{opacity:0}50%{opacity:1}80%,100%{opacity:0}}
+.fop.run .fic2.kd svg,.wsum.live .tic.kd svg{animation:kwrite 1.1s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes kwrite{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1.5px) rotate(-6deg)}75%{transform:translateY(1px) rotate(5deg)}}
+.fop.run .fic2.kc svg,.wsum.live .tic.kc svg{animation:kterm 1s steps(2,jump-none) infinite}
+@keyframes kterm{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+.fop.run .fic2.kg svg,.th.live .tic.ks svg,.wsum.live .tic.kg svg{animation:kspin 2.8s linear infinite}
+.th.live .tic.ks svg{animation:kscan 1.5s ease-in-out infinite}
+@keyframes kspin{to{transform:rotate(360deg)}}
+@keyframes kscan{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-2px)}50%{transform:translate(0,-3px) scale(1.08)}75%{transform:translate(-2px,-1px)}}
+.th .tic{margin-inline-end:6px}
+/* لقطات الشاشة */
+.fop.shot{display:block;padding:8px 10px;cursor:default}
+.shoth{display:flex;align-items:center;gap:8px;min-width:0}
+.shoth .fnm{margin-inline-start:auto;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px}
+.shotn{font-size:11px;padding:2px 8px;border-radius:999px;flex:none}.shotn.g{background:#41c97722;color:#6fdc9a}.shotn.w{background:#e3a63b22;color:#e8b85a}
+.shotimg{display:block;width:100%;max-height:300px;object-fit:cover;object-position:top;margin-top:8px;border-radius:10px;border:1px solid #ffffff1f;cursor:zoom-in;background:#1d1e22}
+.shotph{position:relative;height:130px;margin-top:8px;border-radius:10px;border:1px solid #ffffff14;background:#1d1e22;overflow:hidden}
+.shotsh{position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#bc997026 50%,transparent 80%);background-size:250% 100%;animation:shotsh 1.4s linear infinite}
+.shotflash{position:absolute;inset:0;background:#ecd7b3;opacity:0;animation:shotfl 2.4s ease-in-out infinite}
+.shoterr{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+@keyframes shotsh{0%{background-position:150% 0}100%{background-position:-100% 0}}
+@keyframes shotfl{0%,70%,100%{opacity:0}78%{opacity:.22}90%{opacity:0}}
+.fop.shot.run .fic2.kp svg{animation:kshot 1.4s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes kshot{0%,60%,100%{transform:scale(1);filter:none}72%{transform:scale(.86)}84%{transform:scale(1.12);filter:drop-shadow(0 0 6px #ecd7b3)}}
+.fop.shot .fic2.kp{color:var(--blue-soft)}
+.slb{align-items:center;justify-content:center;padding:12px}
+.slbp{width:min(1100px,100%);max-height:92vh;display:flex;flex-direction:column;background:#17181b;border:1px solid #ffffff1c;border-radius:16px;overflow:hidden}
+.slbh{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #ffffff12;color:var(--text)}
+.slbv{overflow:auto;padding:10px;display:grid;justify-items:center}.slbv img{max-width:100%;height:auto;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.shotsh,.shotflash,.fop.shot.run .fic2.kp svg{animation:none!important}}

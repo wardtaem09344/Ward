@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم aiseek</title>
+<style>
+:root{--bg:#0e0f13;--bg2:#15161b;--card:#1a1b21;--line:#2a2c34;--text:#ececf1;--mut:#8b90a0;--blue:#bc9970;--blue2:#d2b48a;--red:#ff6b6b;--green:#34d399;--amber:#fbbf24;--font:-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#4d6bfe99}
+textarea{resize:vertical;min-height:70px;line-height:1.7}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0e0f13ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:17px;flex:1}
+header a{color:var(--blue2);text-decoration:none;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav button{flex:none;padding:8px 15px;border-radius:999px;color:var(--mut);font-size:14px}
+nav button.on{background:var(--blue);color:#1b1712}
+main{max-width:1000px;margin:0 auto;padding:16px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:26px;margin-bottom:2px}.stat span{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.card h3{margin:0 0 10px;font-size:15px}.card a{color:var(--blue)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+.btn{background:var(--blue);color:#1b1712;border-radius:10px;padding:8px 14px;font-size:14px}
+.btn.g{background:#262831;color:var(--text)}.btn.r{background:#3a1f24;color:var(--red)}.btn.s{padding:6px 10px;font-size:13px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:#262831;color:var(--mut)}
+.chip.ok{background:#12372b;color:var(--green)}.chip.bad{background:#3a1f24;color:var(--red)}.chip.run{background:#2c261c;color:var(--blue2)}.chip.warn{background:#3b3014;color:var(--amber)}
+.u{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.u:last-child{border:0}
+.av{width:40px;height:40px;border-radius:50%;background:#2c3050;display:grid;place-items:center;overflow:hidden;flex:none;font-weight:700}
+.av img{width:100%;height:100%;object-fit:cover}
+.u small,.sm{color:var(--mut);font-size:12.5px;display:block}
+.u .em{direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:8px}
+.bars div{flex:1;background:linear-gradient(180deg,#bc9970,#6b5638);border-radius:5px 5px 2px 2px;min-height:2px;position:relative}
+.bars div span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.lab{display:flex;gap:5px;margin-top:6px}.lab span{flex:1;text-align:center;font-size:10.5px;color:var(--mut)}
+.fld{margin:12px 0}.fld>label{display:block;color:var(--mut);font-size:13px;margin-bottom:5px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0}.chk input{width:auto}
+.log{font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.log time{color:var(--mut);font-size:12px;flex:none;direction:ltr}
+.log code{direction:ltr;color:var(--blue2)}
+.gwb{margin-inline-start:auto;font-weight:600}.gwc{display:flex;flex-direction:column;gap:8px;margin:10px 0}.gwm{padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.7;max-width:92%;white-space:pre-wrap}.gwm.u{background:#262831;align-self:flex-start}.gwm.a{background:#1f2a22;align-self:flex-end}.gwm.e{background:#3a1f24;color:var(--red);align-self:flex-end}.gwi{display:flex;gap:8px;align-items:flex-end}.gwi textarea{flex:1;min-height:84px;direction:ltr;text-align:left;font-size:13px;background:#14151a;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--text)}.gst{font-size:13px;color:#9a9aa0;direction:ltr;text-align:right}.modal{position:fixed;inset:0;background:#000a;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal>div{background:var(--bg);border:1px solid var(--line);border-radius:18px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:16px}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7}
+.msg.u1{background:#222a52}.msg.a1{background:var(--card);border:1px solid var(--line)}
+.msg small{margin-bottom:4px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#272a35;border:1px solid var(--line);padding:10px 18px;border-radius:12px;z-index:50;display:none}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.warn{background:#3b3014;color:var(--amber);border-radius:12px;padding:12px 14px;line-height:1.8;margin:12px 0}
+</style>
+</head>
+<body>
+<header><h1>لوحة تحكم aiseek</h1><button class="btn gwb" id="gwb">⚡ ربط الترمنال</button><a href="/">← العودة للتطبيق</a></header>
+<nav id="tabs"></nav>
+<main id="main"><div class="empty">جارٍ التحميل…</div></main>
+<div id="toast"></div>
+<script src="art.js"></script>
+<script src="admin-m.js"></script>
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODELS=[['deepseek','DeepSeek'],['gemini','Gemini'],['qwen','Qwen'],['qwen-coder','Qwen Coder'],['grok','Grok'],['gpt-5','GPT'],['claude','Claude'],['zephyr','Zephyr']];
+const TABS=[['ov','نظرة عامة'],['us','المستخدمون'],['jb','المهام'],['md','النماذج'],['pv','المزودون المجانيون'],['pu','الإعلان المنبثق'],['lo','الشعار'],['cf','الإعدادات العامة'],['lg','السجل']];
+let tab=LS('tab')||'ov',timer=0;
+function LS(k,v){try{if(v===undefined)return localStorage.getItem('adm.'+k);localStorage.setItem('adm.'+k,v)}catch{}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+async function api(action,body={}){
+ const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error(j.error||('خطأ '+r.status));e.st=r.status;e.hint=j.hint;throw e}return j}
+const ago=t=>{if(!t)return'—';const s=(Date.now()-t)/1000;if(s<60)return'الآن';if(s<3600)return Math.floor(s/60)+' د';if(s<86400)return Math.floor(s/3600)+' س';return Math.floor(s/86400)+' يوم'};
+const left=t=>{const m=Math.max(0,Math.round((t-Date.now())/60000));if(m<60)return m+' د';if(m<1440)return Math.round(m/60)+' س';if(m<43200)return Math.round(m/1440)+' يوم';return Math.round(m/43200)+' شهر'};
+const fmtD=t=>t?new Date(t).toLocaleString('ar',{dateStyle:'short',timeStyle:'short'}):'—';
+const dur=ms=>{const s=Math.round(ms/1000);return s<60?s+' ث':Math.floor(s/60)+' د '+(s%60)+' ث'};
+const main=$('#main');
+
+
+async function gwModal(){
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div><div class="row"><b class="grow">ربط الترمنال</b><button class="btn g s" data-x>إغلاق</button></div>
+ <div class="gst" id="gst">جارٍ قراءة الحالة…</div>
+ <div class="gwc" id="gwc"><div class="gwm a">ألصق هنا رسالة بيانات الربط كاملة كما يرسلها البوت (فيها الرابط وToken وPIN)، وسأحدّث اتصال الترمنال وأختبره فورًا.</div></div>
+ <div class="gwi"><textarea id="gwt" placeholder="🌐 https://….trycloudflare.com&#10;🎫 Token: …&#10;🔢 PIN: …" spellcheck="false"></textarea><button class="btn" id="gws">تحديث الاتصال</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn g s" id="gwx">اختبار الاتصال الحالي</button></div>
+ </div>`;
+ document.body.appendChild(m);
+ const bub=(c,t)=>{const d=document.createElement('div');d.className='gwm '+c;d.textContent=t;$('#gwc').appendChild(d);d.scrollIntoView({block:'nearest'})};
+ const st=async()=>{try{const d=await api('gw-get');$('#gst').textContent=d.url+'  ·  token '+d.token+'  ·  '+(d.source==='admin'?'من اللوحة':'من الإعدادات الأساسية')+'  ·  '+ago(d.t)}catch(e){$('#gst').textContent=e.message}};
+ const rep=r=>r.ok?`✓ الاتصال يعمل (${r.ms}ms${r.tools?` · ${r.tools} أداة`:''})`:`✗ ${r.error||'فشل الاتصال'}`;
+ m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()};
+ $('#gws').onclick=async()=>{const t=$('#gwt').value.trim();if(!t)return;$('#gws').disabled=true;bub('u','تم لصق رسالة الربط (••••)');$('#gwt').value='';
+  try{const d=await api('gw-set',{text:t});bub(d.test&&d.test.ok?'a':'e','حُفظ الاتصال الجديد.\n'+rep(d.test||{}));st()}catch(e){bub('e','✗ '+e.message)}$('#gws').disabled=false};
+ $('#gwx').onclick=async()=>{bub('u','اختبار الاتصال الحالي');try{const d=await api('gw-test');bub(d.ok?'a':'e',rep(d))}catch(e){bub('e','✗ '+e.message)}};
+ st();
+}
+$('#gwb').onclick=gwModal;
+
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;LS('tab',tab);renderTabs();show()};
+
+function provCard(p){
+ const state=p.off?'متوقف':p.on?(p.err?'⚠ '+esc(p.err):p.models.length+' نموذج'+(p.at?' · آخر تحديث: '+ago(p.at):'')):(p.needsBase&&!p.base?'ضع رابط سيرفرك':'يحتاج مفتاحًا');
+ return `<div class="card" data-pv="${esc(p.id)}"><div class="row"><b class="grow">${esc(p.name)}</b><span class="sm">${state}</span></div>
+ <div class="sm" style="margin:6px 0">${esc(p.note)}${p.site?` · <a href="${esc(p.site)}" target="_blank" rel="noopener">خذ المفتاح</a>`:''}</div>
+ ${p.needsBase||p.custom?`<div class="fld"><input data-f="base" dir="ltr" placeholder="https://…/v1" value="${esc(p.base)}"></div>`:''}
+ <div class="fld"><input data-f="key" dir="ltr" autocomplete="off" placeholder="${p.keyless?'مفتاح (اختياري)':'API key'}" value="${esc(p.key)}"></div>
+ ${p.fromEnv?'<div class="sm">المفتاح من متغيرات البيئة.</div>':''}
+ <div class="row"><button class="btn s" data-a="save">حفظ وجلب النماذج</button><button class="btn g s" data-a="toggle" data-off="${p.off?'':'1'}">${p.off?'تشغيل':'إيقاف'}</button>${p.custom?'<button class="btn r s" data-a="del">حذف</button>':''}</div>
+ ${p.models.length?`<details style="margin-top:8px"><summary class="sm">النماذج (${p.models.length})</summary><div class="sm" dir="ltr" style="text-align:left;line-height:1.8">${p.models.map(esc).join('<br>')}</div></details>`:''}</div>`}
+function drawProv(list){
+ const on=list.filter(p=>p.on),total=on.reduce((n,p)=>n+p.models.length,0),sorted=[...list].sort((a,b)=>(b.on-a.on));
+ main.innerHTML=`<div class="card"><h3>مزودو النماذج المجانية</h3><div class="sm">${on.length} مزود يعمل · ${total} نموذج ظاهر للمستخدمين. القوائم تتحدث تلقائيًا كل 6 ساعات، وأي نموذج يختفي من المزود أو يرد «غير موجود» يُحذف من الموقع وحده.</div><div class="row" style="margin-top:8px"><button class="btn s" data-a="sync">تحديث الكل الآن</button></div></div>
+ ${sorted.map(provCard).join('')}
+ <div class="card"><h3>إضافة مزود آخر</h3><div class="sm">أي خدمة متوافقة مع OpenAI.</div><div class="fld"><input id="pvn" placeholder="الاسم"></div><div class="fld"><input id="pvb" dir="ltr" placeholder="https://api.example.com/v1"></div><div class="fld"><input id="pvk" dir="ltr" autocomplete="off" placeholder="API key"></div><label class="chk"><input type="checkbox" id="pva"> كل نماذجه مجانية عندي (لا تفعّلها إن كان الحساب مدفوعًا)</label><button class="btn s" data-a="add">إضافة</button></div>`;
+}
+main.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b||tab!=='pv')return;
+ const a=b.dataset.a,card=b.closest('[data-pv]'),id=card&&card.dataset.pv,val=f=>{const x=card&&card.querySelector(`[data-f="${f}"]`);return x?x.value:undefined};
+ let act,body={};
+ if(a==='sync')act='prov-sync';
+ else if(a==='save'){act='prov-set';body={id,key:val('key'),base:val('base')}}
+ else if(a==='toggle'){act='prov-set';body={id,off:!!b.dataset.off}}
+ else if(a==='del'){if(!confirm('حذف المزود ونماذجه؟'))return;act='prov-del';body={id}}
+ else if(a==='add'){act='prov-add';body={name:$('#pvn').value,base:$('#pvb').value,key:$('#pvk').value,all:$('#pva').checked}}
+ else return;
+ b.disabled=true;
+ try{const d=await api(act,body);drawProv(d.providers);toast('تم')}catch(er){toast(er.message);b.disabled=false}
+});
+async function show(){clearInterval(timer);main.innerHTML='<div class="empty">جارٍ التحميل…</div>';
+ try{await VIEWS[tab]()}catch(e){fail(e)}}
+function fail(e){
+ if(e.st===403||e.st===401)main.innerHTML=`<div class="warn">${e.st===401?'سجّل الدخول من التطبيق أولًا ثم ارجع لهذه الصفحة.':'هذا الحساب ليس مشرفًا.'}</div><a class="btn" href="/">فتح التطبيق</a>`;
+ else if(e.st===503)main.innerHTML=`<div class="warn">${esc(e.message)}${e.hint?'<br>'+esc(e.hint):''}<br><br>لتفعيل اللوحة: من Vercel ← مشروعك ← Storage ← Create Database ← <b>Upstash for Redis</b> ← ربطها بالمشروع، ثم أعد النشر (Redeploy).</div>`;
+ else main.innerHTML=`<div class="warn">${esc(e.message)}</div>`}
+
+const VIEWS={
+ async pv(){const d=await api('prov-list');drawProv(d.providers)},
+ async ov(){const o=await api('overview');const mx=Math.max(1,...o.series.map(x=>x.n));
+  main.innerHTML=`<div class="grid">
+  <div class="stat"><b>${o.users}</b><span>المستخدمون</span></div>
+  <div class="stat"><b>${o.new24}</b><span>جدد (24 ساعة)</span></div>
+  <div class="stat"><b>${o.active24}</b><span>نشطون (24 ساعة)</span></div>
+  <div class="stat"><b>${o.active7}</b><span>نشطون (7 أيام)</span></div>
+  <div class="stat"><b>${o.msgsToday}</b><span>رسائل اليوم</span></div>
+  <div class="stat"><b>${o.convos}</b><span>محادثات محفوظة</span></div>
+  <div class="stat"><b>${o.runningJobs}</b><span>مهام جارية الآن</span></div>
+  <div class="stat"><b style="color:${o.errors24?'var(--red)':'inherit'}">${o.errors24}</b><span>أخطاء (24 ساعة)</span></div>
+  <div class="stat"><b>${o.banned}</b><span>حسابات موقوفة</span></div></div>
+  <div class="card"><h3>الرسائل في آخر 14 يومًا</h3><div class="bars">${o.series.map(x=>`<div style="height:${Math.round(x.n/mx*100)}%"><span>${x.n||''}</span></div>`).join('')}</div><div class="lab">${o.series.map(x=>`<span>${x.d.slice(6)}</span>`).join('')}</div></div>
+  <div class="card"><h3>المشرفون</h3>${o.admins.map(a=>`<div class="sm" style="direction:ltr;text-align:right">${esc(a)}</div>`).join('')}<div class="sm" style="margin-top:8px">يمكن إضافة مشرفين عبر متغير البيئة ADMIN_EMAILS (مفصولة بفواصل).</div></div>`;
+  timer=setInterval(()=>VIEWS.ov().catch(()=>{}),15000)},
+ async us(){const d=await api('users');let q='',tier='all';
+  const isPro=u=>u.admin||(u.plan==='pro'&&(!u.proUntil||u.proUntil>Date.now())),isExp=u=>u.plan==='pro'&&u.proUntil&&u.proUntil<=Date.now();
+  const draw=()=>{const l=d.users.filter(u=>(!q||(u.email+' '+u.name).toLowerCase().includes(q))&&(tier==='all'||(tier==='pro'&&isPro(u))||(tier==='free'&&!isPro(u))||(tier==='exp'&&isExp(u))));
+   $('#ul').innerHTML=l.length?l.map(u=>`<div class="u" data-e="${esc(u.email)}"><div class="av">${u.picture?`<img src="${esc(u.picture)}" referrerpolicy="no-referrer" alt="">`:esc((u.name||u.email)[0].toUpperCase())}</div>
+   <div class="grow"><b>${esc(u.name||'—')}</b> ${u.admin?'<span class="chip run">مشرف (Pro)</span>':(u.plan==='pro'&&(!u.proUntil||u.proUntil>Date.now())?`<span class="chip ok">Pro${u.proUntil?' · '+left(u.proUntil):' · بلا انتهاء'}</span>`:(isExp(u)?'<span class="chip bad">Pro منتهي</span>':'<span class="chip">Free</span>'))}${u.banned?'<span class="chip bad">موقوف</span>':''}<small class="em">${esc(u.email)}</small>
+   <small>آخر دخول: ${ago(u.last)} · انضم ${fmtD(u.created)} · محادثات: ${u.convos} · اليوم: ${u.today}${u.limit?' / '+u.limit:''} · رصيد: استُهلك ${u.crUsed||0}${u.bonusCredits?' · إضافي '+u.bonusCredits:''}${u.creditMonthly!=null?' · شهري خاص '+u.creditMonthly:''}${u.note?' · ملاحظة: '+esc(u.note):''}</small>
+   <div class="acts"><button class="btn g s" data-a="convos">المحادثات</button><button class="btn g s" data-a="limit">الحد اليومي</button>${u.admin?'':`<button class="btn g s" data-a="credit">رصيد</button>`}${u.admin?'':`<button class="btn ${u.plan==='pro'?'g':''} s" data-a="plan">${u.plan==='pro'?'سحب Pro':'منح Pro'}</button>`}<button class="btn g s" data-a="note">ملاحظة</button>
+   ${u.admin?'':`<button class="btn ${u.banned?'g':'r'} s" data-a="ban">${u.banned?'رفع الإيقاف':'إيقاف الحساب'}</button><button class="btn r s" data-a="purge">حذف محادثاته</button><button class="btn r s" data-a="del">حذف الحساب</button>`}</div></div></div>`).join(''):'<div class="empty">لا نتائج</div>'};
+  main.innerHTML=`<div class="card"><h3>منح اشتراك Pro بالبريد</h3><div class="sm" style="margin-bottom:8px">اكتب البريد (حتى لو لم يسجّل بعد) واختر المدة من 30 دقيقة إلى سنة، أو اكتبها بنفسك.</div>
+  <div class="row"><input id="gm" placeholder="البريد الإلكتروني" class="grow" style="direction:ltr"></div>
+  <div class="row" style="margin-top:8px"><input id="gd" type="number" min="1" value="30" style="width:90px" title="المدة"><select id="gu"><option value="1">دقيقة</option><option value="60">ساعة</option><option value="1440">يوم</option><option value="43200" selected>شهر</option><option value="525600">سنة</option></select><select id="gpre"><option value="">مدد جاهزة…</option><option value="30">30 دقيقة</option><option value="60">ساعة</option><option value="360">6 ساعات</option><option value="1440">يوم</option><option value="10080">أسبوع</option><option value="43200">شهر</option><option value="129600">3 أشهر</option><option value="259200">6 أشهر</option><option value="525600">سنة</option><option value="0">بلا انتهاء</option></select></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="gp">منح Pro</button><button class="btn g" id="gf">سحب</button></div></div>
+  <div class="row" id="tf" style="gap:6px;flex-wrap:wrap"><button class="btn s g" data-t="all">الكل</button><button class="btn s g" data-t="pro">مشتركو Pro</button><button class="btn s g" data-t="free">Free</button><button class="btn s g" data-t="exp">منتهي</button></div>
+  <div class="row"><input id="q" placeholder="بحث بالاسم أو البريد…" class="grow"><button class="btn g" id="ex">تصدير JSON</button></div><div class="card" id="ul"></div><div class="sm">${d.users.length} مستخدم</div>`;
+  draw();$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+  const grant=async plan=>{const em=$('#gm').value.trim().toLowerCase();if(!em)return toast('اكتب البريد');const mins=Math.round((+$('#gd').value||0)*(+$('#gu').value||1));try{await api('grant',{email:em,plan,minutes:plan==='pro'?mins:0});toast(plan==='pro'?(mins?'مُنح Pro لمدة '+left(Date.now()+mins*60000):'مُنح Pro بلا انتهاء'):'سُحب Pro');show()}catch(er){toast(er.message)}};
+  $('#gpre').onchange=e=>{const v=+e.target.value;if(e.target.value==='')return;if(v===0){$('#gd').value=0;$('#gu').value='1'}else if(v%525600===0){$('#gd').value=v/525600;$('#gu').value='525600'}else if(v%43200===0){$('#gd').value=v/43200;$('#gu').value='43200'}else if(v%1440===0){$('#gd').value=v/1440;$('#gu').value='1440'}else if(v%60===0){$('#gd').value=v/60;$('#gu').value='60'}else{$('#gd').value=v;$('#gu').value='1'}};
+  $('#tf').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tier=b.dataset.t;[...$('#tf').children].forEach(x=>x.classList.toggle('g',x!==b));draw()};
+  $('#gp').onclick=()=>grant('pro');$('#gf').onclick=()=>grant('free');
+  $('#ex').onclick=async()=>{const x=await api('export');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,1)],{type:'application/json'}));a.download='aiseek-users.json';a.click()};
+  $('#ul').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const em=b.closest('[data-e]').dataset.e,u=d.users.find(x=>x.email===em),a=b.dataset.a;
+   try{
+    if(a==='ban'){if(!u.banned&&!confirm('إيقاف '+em+' ؟ ستُلغى مهامه الجارية.'))return;await api('user-update',{email:em,banned:!u.banned});toast('تم');show()}
+    else if(a==='plan'){if(u.plan==='pro'){await api('grant',{email:em,plan:'free'});toast('سُحب Pro')}else{const dd=prompt('مدة الاشتراك: اكتب رقمًا ثم وحدة (مثال: 30m = 30 دقيقة، 2h، 7d، 3mo، 1y) — 0 = بلا انتهاء:','30d');if(dd===null)return;const mm=/^\s*(\d+)\s*(m|h|d|mo|y)?\s*$/i.exec(dd);if(!mm)return toast('صيغة غير صالحة');const mins=+mm[1]*({m:1,h:60,d:1440,mo:43200,y:525600}[(mm[2]||'d').toLowerCase()]);await api('grant',{email:em,plan:'pro',minutes:mins});toast('مُنح Pro')}show()}
+    else if(a==='limit'){const v=prompt('الحد اليومي لعدد الرسائل لهذا المستخدم (0 = استخدام الحد العام):',u.limit||0);if(v===null)return;await api('user-update',{email:em,limit:+v||0});toast('تم الحفظ');show()}
+    else if(a==='credit'){const v=prompt('إضافة رصيد إضافي لهذا المستخدم (رقم موجب للإضافة، سالب للخصم).\nالرصيد الإضافي الحالي: '+(u.bonusCredits||0)+'\nالرصيد الشهري الخاص: '+(u.creditMonthly==null?'(حسب خطته)':u.creditMonthly),'100');if(v===null)return;const r=await api('user-credit',{email:em,add:+v||0});if(confirm('هل تريد أيضًا ضبط رصيد شهري خاص بهذا المستخدم بدل رصيد خطته؟ (إلغاء = لا)')){const m=prompt('الرصيد الشهري الخاص (اتركه فارغًا للعودة لرصيد خطته):',u.creditMonthly==null?'':u.creditMonthly);if(m!==null)await api('user-credit',{email:em,monthly:m===''?null:+m||0})}toast('تم — المتبقي '+r.remaining);show()}
+    else if(a==='note'){const v=prompt('ملاحظة (تظهر له عند إيقاف الحساب):',u.note||'');if(v===null)return;await api('user-update',{email:em,note:v});toast('تم الحفظ');show()}
+    else if(a==='purge'){if(!confirm('حذف كل محادثات '+em+' ؟'))return;const r=await api('user-purge',{email:em});toast('حُذفت '+r.n+' محادثة');show()}
+    else if(a==='del'){if(!confirm('حذف حساب '+em+' وكل بياناته نهائيًا؟'))return;await api('user-delete',{email:em});toast('تم الحذف');show()}
+    else if(a==='convos')convosModal(em)
+   }catch(er){toast(er.message)}}},
+ async jb(){const load=async()=>{const d=await api('jobs');
+   main.innerHTML=`<div class="row"><span class="sm grow">تحديث تلقائي كل 5 ثوانٍ · آخر 60 مهمة</span></div><div class="card">${d.jobs.length?d.jobs.map(j=>{
+    const run=j.status==='running',c=run?'run':j.status==='done'?'ok':j.status==='stopped'?'warn':'bad';
+    const l={running:'جارية',done:'مكتملة',stopped:'متوقفة',error:'فشلت'}[j.status]||j.status;
+    return `<div class="u" data-id="${esc(j.id)}"><div class="grow"><span class="chip ${c}">${l}</span> <b class="em" style="direction:ltr;display:inline-block">${esc(j.email)}</b>
+    <small>${fmtD(j.created)} · ${j.end?'المدة '+dur(j.end-j.created):'منذ '+ago(j.created)} · نموذج: ${esc(j.model||'')}${j.deep?' · عميق':''} · خطوات: ${j.items} · ملفات: ${j.files} · استئنافات: ${j.hops}</small>
+    ${j.err?`<small style="color:var(--red)">${esc(j.err)}</small>`:''}</div>${run?'<button class="btn r s" data-c="1">إيقاف</button>':''}</div>`}).join(''):'<div class="empty">لا توجد مهام بعد</div>'}</div>`;};
+  await load();timer=setInterval(()=>load().catch(()=>{}),5000);
+  main.onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;if(!confirm('إيقاف هذه المهمة؟'))return;try{await api('job-cancel',{id:b.closest('[data-id]').dataset.id});toast('طُلب الإيقاف')}catch(er){toast(er.message)}}},
+ async cf(){const {cfg:c}=await api('cfg');
+  main.innerHTML=`<div class="card"><h3>إعلان لجميع المستخدمين</h3><div class="fld"><textarea id="an" maxlength="500" placeholder="نص يظهر أعلى التطبيق (اتركه فارغًا لإخفائه)">${esc(c.announcement)}</textarea></div>
+  <div class="fld"><label>نوع الإعلان</label><select id="at"><option value="info">معلومة</option><option value="warn">تنبيه</option><option value="ok">خبر سار</option></select></div></div>
+  <div class="card"><h3>الصيانة</h3><label class="chk"><input type="checkbox" id="mt" ${c.maintenance?'checked':''}> تفعيل وضع الصيانة (يُمنع الجميع عدا المشرفين)</label>
+  <div class="fld"><label>رسالة الصيانة</label><input id="mm" maxlength="300" value="${esc(c.maintenanceMsg)}"></div></div>
+  <div class="card"><h3>النماذج</h3><div class="sm">أوقف النماذج غير المرغوبة؛ لن تظهر للمستخدمين ولن يستخدمها الوكيل.</div>
+  ${MODELS.map(([k,l])=>`<label class="chk"><input type="checkbox" data-m="${k}" ${c.disabledModels.includes(k)?'':'checked'}> ${l}</label>`).join('')}
+  <div class="fld"><label>النموذج الافتراضي للمستخدمين الجدد</label><select id="dm"><option value="">(افتراضي النظام)</option>${MODELS.map(([k,l])=>`<option value="${k}" ${c.defaultModel===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  <div class="card"><h3>الحدود والصلاحيات</h3>
+  <div class="fld"><label>الحد اليومي العام (رسائل لكل مستخدم، 0 = بلا حد)</label><input type="number" id="dl" min="0" value="${c.dailyLimit}"></div>
+  <div class="fld"><label>حد التوكن الشهري لكل مستخدم (المالك بلا حد، 0 = بلا حد للجميع)</label><input type="number" id="tkc" min="0" step="100000" value="${c.tokCap??1000000}"></div>
+  <div class="fld"><label>أقصى مهام متزامنة للمستخدم الواحد</label><input type="number" id="mj" min="1" max="20" value="${c.maxJobs}"></div>
+  <div class="card"><h3>رصيد المتصفح والأوامر الحقيقية (يحمي تكلفتك)</h3><div class="sm" style="margin-bottom:8px">يُخصم الرصيد فقط عند تشغيل أمر على الطرفية الحقيقية (Codespace) أو فتح المتصفح (Browserbase). عند نفاد الرصيد يكمل الوكيل بالطرفية الافتراضية ولا يفتح المتصفح. الرصيد الشهري يتجدد أول كل شهر؛ ويمكنك إضافة رصيد دائم لأي مستخدم من تبويب المستخدمين (زر «رصيد»). المالك غير محدود.</div>
+  <div class="fld"><label>رصيد Pro الشهري (افتراضي ${c.credits?c.credits.pro:500})</label><input type="number" id="crp" min="0" value="${c.credits?c.credits.pro:500}"></div>
+  <div class="fld"><label>رصيد المجاني الشهري (0 = لا شيء)</label><input type="number" id="crf" min="0" value="${c.credits?c.credits.free:0}"></div>
+  <div class="fld"><label>تكلفة الأمر الحقيقي الواحد</label><input type="number" id="crr" min="0" value="${c.credits?c.credits.costRun:1}"></div>
+  <div class="fld"><label>تكلفة استدعاء المتصفح الواحد</label><input type="number" id="crb" min="0" value="${c.credits?c.credits.costBrowse:8}"></div></div>
+  <label class="chk"><input type="checkbox" id="pwa" ${c.passwordAuth!==false?'checked':''}> السماح بالحساب بالبريد وكلمة السر (البريد غير مُثبت، وتظهر حساباته بلاحقة ‎.pw.local)</label>
+  <label class="chk"><input type="checkbox" id="gs" ${c.guest!==false?'checked':''}> السماح بالدخول كضيف (بلا حساب)</label>
+  <div class="fld"><label>حد توكن الضيوف الشهري لكل شبكة (0 = بلا حد)</label><input type="number" id="gtk" min="0" step="50000" value="${c.guestTokCap??500000}"></div>
+  <div class="fld"><label>طلبات الضيوف اليومية لكل شبكة (0 = بلا حد)</label><input type="number" id="gdl" min="0" value="${c.guestDaily??40}"></div>
+  <label class="chk"><input type="checkbox" id="su" ${c.signupOpen!==false?'checked':''}> السماح بتسجيل حسابات جديدة</label>
+  <label class="chk"><input type="checkbox" id="as" ${c.allowSearch!==false?'checked':''}> السماح بالبحث والقراءة من الإنترنت</label></div>
+  <button class="btn" id="sv">حفظ الإعدادات</button>`;
+  $('#at').value=c.announcementType||'info';
+  $('#sv').onclick=async()=>{try{await api('cfg-set',{cfg:{announcement:$('#an').value.trim(),announcementType:$('#at').value,maintenance:$('#mt').checked,maintenanceMsg:$('#mm').value.trim(),
+   disabledModels:[...document.querySelectorAll('[data-m]')].filter(x=>!x.checked).map(x=>x.dataset.m),defaultModel:$('#dm').value,dailyLimit:+$('#dl').value||0,tokCap:Math.max(0,+$('#tkc').value||0),maxJobs:+$('#mj').value||3,credits:{pro:+$('#crp').value||0,free:+$('#crf').value||0,costRun:+$('#crr').value||0,costBrowse:+$('#crb').value||0},signupOpen:$('#su').checked,passwordAuth:$('#pwa').checked,guest:$('#gs').checked,guestTokCap:Math.max(0,+$('#gtk').value||0),guestDaily:Math.max(0,+$('#gdl').value||0),allowSearch:$('#as').checked}});toast('تم الحفظ')}catch(er){toast(er.message)}}},
+ async lg(){const d=await api('log');
+  main.innerHTML=`<div class="row"><span class="sm grow">آخر ${d.log.length} حدثًا</span><button class="btn r s" id="cl">مسح السجل</button></div><div class="card">${d.log.length?d.log.map(x=>`<div class="log"><time>${fmtD(x.t)}</time><code>${esc(x.type)}</code><span class="grow">${esc(x.who||'')} ${x.d?'<span class="sm" style="display:inline;direction:ltr">'+esc(JSON.stringify(x.d)).slice(0,160)+'</span>':''}</span></div>`).join(''):'<div class="empty">السجل فارغ</div>'}</div>`;
+  $('#cl').onclick=async()=>{if(!confirm('مسح السجل؟'))return;await api('log-clear');show()}}
+};
+
+async function convosModal(em){
+ const d=await api('user-convos',{email:em});
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div><div class="row"><b class="grow" style="direction:ltr;text-align:right">${esc(em)}</b><button class="btn g s" data-x>إغلاق</button></div><div id="mb">${d.convos.length?d.convos.map(c=>`<div class="u" data-id="${esc(c.id)}"><div class="grow"><b>${esc(c.title||'(بلا عنوان)')}</b>${c.run?' <span class="chip run">جارية</span>':''}<small>${c.n} رسالة · ${fmtD(c.upd)}</small></div><button class="btn g s" data-v>عرض</button><button class="btn r s" data-d>حذف</button></div>`).join(''):'<div class="empty">لا محادثات</div>'}</div></div>`;
+ document.body.appendChild(m);
+ m.onclick=async e=>{
+  if(e.target===m||e.target.closest('[data-x]')){m.remove();return}
+  const row=e.target.closest('[data-id]');if(!row)return;const id=row.dataset.id;
+  try{
+   if(e.target.closest('[data-d]')){if(!confirm('حذف هذه المحادثة؟'))return;await api('convo-delete',{email:em,id});row.remove();toast('تم الحذف')}
+   else if(e.target.closest('[data-v]')){const r=await api('convo-get',{email:em,id});
+    $('#mb').innerHTML=`<div class="row"><button class="btn g s" data-back>← رجوع</button><b class="grow">${esc(r.convo.title||'')}</b></div>`+r.convo.messages.map(x=>`<div class="msg ${x.role==='user'?'u1':'a1'}"><small>${x.role==='user'?'المستخدم':'المساعد'}${x.status&&x.status!=='done'&&x.role!=='user'?' · '+esc(x.status):''}</small>${esc(x.role==='user'?x.text:(x.answer||x.error||''))}${(x.afiles||[]).length?`<small style="margin-top:6px">ملفات: ${x.afiles.map(f=>esc(f.name)).join('، ')}</small>`:''}</div>`).join('');
+    $('#mb [data-back]').onclick=()=>{m.remove();convosModal(em)}}
+  }catch(er){toast(er.message)}}}
+ADM_EXT({api,$,esc,toast,main,fmtD,VIEWS,show});
+renderTabs();show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* الشريط العائم وأزرار الصندوق (v3.8)
+   ترتيب التحميل مهم: الطبقات اللاحقة تتقدّم على السابقة (انظر index.html). */
+/* ═══ v3.8: شكل المستخدم العائم (شريط حبّة، أزرار دائرية بلا خلفيات حاوية، ورقة إضافة) ═══ */
+header{background:none!important;border:0!important;box-shadow:none!important}
+header>.ib{width:44px;height:44px;border-radius:50%;background:var(--surface);flex:none}
+header>.ib.dim{opacity:.4}
+.composer{background:none!important;border:0!important;box-shadow:none!important}
+#app:not(.agent) .cbox,#app:not(.agent).home .cbox{background:var(--surface);border:0;box-shadow:none;border-radius:26px;padding:10px 12px 8px}
+#app:not(.agent) .cbox::after{display:none!important}
+#app:not(.agent) .cbox:not(.open),#app:not(.agent).home .cbox:not(.open){display:flex;align-items:center;gap:4px;padding:5px 6px;min-height:54px;border-radius:999px}
+#app:not(.agent) .cbox:not(.open) .crow{display:contents;margin:0}
+#app:not(.agent) .cbox:not(.open) .pills{display:flex;flex:none;order:1;margin-inline-end:2px}
+#app:not(.agent) .cbox:not(.open) .send{order:2}
+#app:not(.agent) .cbox:not(.open) textarea{flex:1 1 0;min-width:0}
+#app:not(.agent) .cbox:not(.open) .pill,#app:not(.agent).home .cbox:not(.open) .pill{height:34px;padding:0 11px;font-size:13.5px}
+#app:not(.agent) .cbox:not(.open) #attach{order:-1}
+#app:not(.agent) .cbox textarea,#app:not(.agent).home .cbox textarea{font-size:16px;line-height:24px;min-height:40px;padding:8px 6px}
+#app:not(.agent) .cbox.open .crow,#app:not(.agent).home .cbox.open .crow{margin-top:6px;gap:8px}
+#app:not(.agent) #attach,#app:not(.agent).home #attach{width:40px;height:40px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;flex:none;color:var(--text)}
+#app:not(.agent) #attach svg,#app:not(.agent).home #attach svg{width:22px;height:22px}
+#app:not(.agent) .send,#app:not(.agent).home .send{width:40px;height:40px}
+#app:not(.agent).home .crow{margin-top:6px;gap:8px}
+#app:not(.agent).home .pills{gap:8px}
+#app:not(.agent).home .pill{height:34px;padding:0 12px;gap:6px;font-size:14px;border:1px solid #ffffff24;color:#c4c6cc}
+#app:not(.agent).home .pill svg{width:16px;height:16px}
+#app:not(.agent).home .pill.on{border-color:#bc997099;background:var(--blue-bg);color:var(--blue-soft)}
+.empty .logo,#app.home .empty .logo{filter:none!important}
+.asheet{width:100%;max-width:820px;background:#1f2022;border-radius:28px 28px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));animation:asup .2s ease-out;border:1px solid var(--line);border-bottom:0}
+.asheet .grab{width:44px;height:5px;border-radius:3px;background:#55575d;margin:0 auto 10px}
+.asheet .ah{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.asheet .ah b{font-size:18px;font-weight:600;flex:1;text-align:center}
+.atiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.atile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px 14px;border-radius:20px;background:#2a2b2e;font-size:15px}
+.atile:active,.arow:active{background:#34353a}
+.atile .ci{width:54px;height:54px;border-radius:50%;background:#38393d;display:grid;place-items:center}
+.arow{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border-radius:20px;background:#2a2b2e;text-align:right;font-size:16px}
+.arow .grow{flex:1;min-width:0}.arow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+@keyframes asup{from{transform:translateY(40px);opacity:0}}
+.tg{width:46px;height:28px;border-radius:999px;background:#4a4b50;position:relative;flex:none;transition:background .15s}
+.tg::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .15s}
+.tg.on{background:var(--blue)}.tg.on::after{right:21px}

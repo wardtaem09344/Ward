@@ -1,0 +1,64 @@
+name: agent-exec (طرفية الوكيل)
+
+# يشغّل منفّذ أوامر الوكيل على مشغّل Ubuntu مجاني من GitHub Actions، ويفتح له نفق Cloudflare مؤقتًا،
+# ويسجّل عنوانه في الموقع (/api/exec-reg). يتوقف المنفّذ وحده بعد انتهاء المهمة أو بعد 5 دقائق خمول فتتوقف الدقائق.
+# يُشغَّل تلقائيًا من الوكيل عبر GH_DISPATCH_TOKEN، أو يدويًا من تبويب Actions → Run workflow.
+# الأسرار المطلوبة في Settings → Secrets and variables → Actions:  AGENT_EXEC_TOKEN  و  SITE_URL (مثل https://ward-aiseek.vercel.app)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: agent-exec
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  exec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      AGENT_EXEC_TOKEN: ${{ secrets.AGENT_EXEC_TOKEN }}
+      SITE_URL: ${{ secrets.SITE_URL }}
+      AGENT_IDLE_MIN: "5"
+      AGENT_GRACE_MS: "90000"
+      AGENT_EXEC_PORT: "8787"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: codespace
+          sparse-checkout-cone-mode: true
+
+      - name: Start executor
+        run: |
+          test -n "$AGENT_EXEC_TOKEN" || { echo "::error::السر AGENT_EXEC_TOKEN غير مضاف"; exit 1; }
+          test -n "$SITE_URL" || { echo "::error::السر SITE_URL غير مضاف"; exit 1; }
+          nohup node codespace/executor.js > exec.log 2>&1 &
+          echo $! > exec.pid
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8787/health >/dev/null && break; sleep 1; done
+          curl -fs http://127.0.0.1:8787/health || { cat exec.log; exit 1; }
+
+      - name: Open tunnel and register
+        run: |
+          curl -sSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          nohup ./cloudflared tunnel --url http://127.0.0.1:8787 --no-autoupdate --protocol http2 > tunnel.log 2>&1 &
+          URL=""
+          for i in $(seq 1 45); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1); [ -n "$URL" ] && break; sleep 1; done
+          test -n "$URL" || { echo "::error::لم يُفتح النفق"; cat tunnel.log; exit 1; }
+          for i in $(seq 1 40); do curl -fs "$URL/health" >/dev/null && break; sleep 1; done
+          SITE="${SITE_URL%/}"
+          curl -fsS -X POST "$SITE/api/exec-reg" -H "Authorization: Bearer $AGENT_EXEC_TOKEN" -H "Content-Type: application/json" -d "{\"url\":\"$URL\"}"
+          echo "registered"
+
+      - name: Run until idle
+        run: |
+          while kill -0 "$(cat exec.pid)" 2>/dev/null; do sleep 5; done
+          echo "executor finished"
+
+      - name: Unregister
+        if: always()
+        run: |
+          curl -s -X DELETE "${SITE_URL%/}/api/exec-reg" -H "Authorization: Bearer $AGENT_EXEC_TOKEN" || true

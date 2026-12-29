@@ -1,0 +1,376 @@
+/* v3.18 — واجهة مصغّرة ومرتبة: شريط علوي بدوائر، تبويب كبسولة بيضاء، شريط كتابة يصغر أثناء المحادثة، وتحسين الحاسوب
+   آخر طبقة CSS: تتقدّم على كل ما قبلها (لذلك #app#app = أولوية أعلى). */
+:root{--col:720px;--dw:min(80vw,320px)}
+
+/* ───── الشريط العلوي: بلا خلفية، لكل زر دائرته، وزرا اليسار في كبسولة واحدة ───── */
+#app#app header{flex-direction:row!important;gap:8px;min-height:52px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:none!important;border:0!important;box-shadow:none!important}
+#app#app header>.ib{width:38px;height:38px;border-radius:50%!important;background:#1d1d1f!important;color:#dcdce0;flex:none}
+#app#app header .ib svg{width:19px;height:19px}
+.hpill{margin-inline-start:auto;display:flex;align-items:center;height:38px;padding:0 3px;border-radius:999px;background:#1d1d1f;flex:none}
+#app#app .hpill .ib{width:34px;height:34px;border-radius:50%!important;background:none!important;color:#dcdce0;position:relative}
+#app .hpill .ib.dim{opacity:.45}
+#app .hpill .ib+.ib::before{content:'';position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:1px;background:#ffffff1f}
+#app.home .hpill{display:none}
+#app header .title{font-size:14.5px}
+@media(hover:hover){#app#app header>.ib:hover,#app#app .hpill .ib:hover{background:#2a2a2d!important}}
+
+/* ───── تبويب «محادثة | مهمة»: كبسولة بيضاء منزلقة خلف الاسم النشط، بلا حاوية، فوق الشات مباشرة ───── */
+.mtabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(150px,50vw);height:28px;margin:0 auto 10px;padding:0;background:none;border:0;isolation:isolate;-webkit-tap-highlight-color:transparent}
+#app:not(.home) .mtabs{display:none}
+.mtabs .mind{position:absolute;z-index:-1;top:0;bottom:0;inset-inline-start:0;width:50%;border-radius:999px;background:#fff;box-shadow:0 2px 10px #0006;transition:transform .38s cubic-bezier(.3,1.25,.4,1)}
+.mtabs[data-on=task] .mind{transform:translateX(-100%)}
+html[dir=ltr] .mtabs[data-on=task] .mind{transform:translateX(100%)}
+.mtabs button{position:relative;height:28px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;font-family:inherit;color:#c9c9cf;background:none;border:0;border-radius:999px;cursor:pointer;outline:none;transition:color .25s}
+.mtabs button.on{color:#111}
+.mtabs .mlk{display:none;width:11px;height:11px}.mtabs .mlk svg{width:11px;height:11px}
+.mtabs button.lk .mlk{display:inline-grid;color:#c9c9cf}
+.mtabs button.on.lk .mlk{color:#555}
+.mtabs button.shk{animation:tabshk .5s cubic-bezier(.36,.07,.19,.97)}
+.mtabs button.shk .mlk{color:#e3a04f}
+
+/* ───── الشاشة الأولى: تحية أصغر ───── */
+#app.home .empty .gt{font-size:clamp(19px,5.2vw,24px);font-weight:600}
+#app.home .empty svg.mk,#app.home .empty .logo svg{width:24px!important;height:24px!important}
+
+/* ───── شريط الكتابة (كالصورتين المرجعيتين) ─────
+   بلا لمس: كبسولة نحيفة أسفل الشاشة. باللمس/الكتابة: تتمدد إلى بطاقة فيها صف أزرار مملوءة. */
+#app .composer{width:100%;max-width:var(--col);margin-inline:auto;box-sizing:border-box}
+#app .disc{font-size:11px;margin-top:4px}
+/* الرئيسية: الشريط في الأسفل والتحية في منتصف الفراغ */
+#app#app.home::after{content:none;flex:0 0 0!important}
+#app#app.home #chatwrap{align-items:center}
+#app#app.home #chat{padding:0 18px!important}
+#app#app.home .composer{padding:0 12px calc(12px + env(safe-area-inset-bottom))!important}
+#app#app:not(.home) .composer{padding:0 12px calc(10px + env(safe-area-inset-bottom))}
+/* البطاقة الممتدة */
+#app#app .cbox{width:100%;box-sizing:border-box;margin-inline:auto;background:#1f1f21!important;border:1px solid #303033!important;border-radius:26px!important;padding:12px 12px 10px!important;box-shadow:none!important;transform-origin:50% 100%}
+#app#app .cbox.open{animation:cbgrow .26s cubic-bezier(.3,1.1,.4,1)}
+@keyframes cbgrow{from{transform:scaleY(.8);opacity:.6}to{transform:none;opacity:1}}
+#app#app .cbox textarea{font-size:15.5px;line-height:23px;min-height:34px;padding:4px 6px;color:#f1f1f3}
+@media(pointer:coarse){#app#app .cbox textarea{font-size:16px}}
+#app#app .cbox textarea::placeholder{color:#76767c}
+#app#app .crow{min-height:40px;margin-top:6px;gap:8px}
+/* أزرار مملوءة مثل زر النموذج في الصورة */
+#app#app #attach{width:40px;height:40px;border-radius:50%!important;background:#323235!important;border:0!important;color:#f2f2f4}
+#app #attach svg{width:20px;height:20px}
+#app#app .mchip,#app#app .pill,#app#app .actl .asel,#app#app .achip{height:40px;padding:0 16px;font-size:14.5px;border:0!important;background:#323235!important;border-radius:999px!important;color:#f2f2f4;display:inline-flex;align-items:center;gap:7px}
+#app .mchip small{font-size:14px;color:#a8a8ae;font-weight:400}
+#app .mchip b{font-weight:500}
+#app#app .pill.on{background:#4a3f2e!important;color:#ecd7b3}
+#app#app .send{width:40px;height:40px;background:#3a3a3d;color:#d6d6da}
+#app#app .send.dim{background:#2b2b2e;color:#77777d}
+#app .send svg{width:19px;height:19px}
+/* المطوية: كبسولة نحيفة  [+] اسأل أي شيء [إرسال] */
+#app#app .cbox:not(.open){display:flex;align-items:center;gap:8px;height:52px;min-height:0;padding:0 6px!important;border-radius:999px!important;cursor:text}
+#app .cbox:not(.open) .crow{display:contents}
+#app .cbox:not(.open) :is(.pills,.mchip,.actl,.files){display:none!important}
+#app .cbox:not(.open) #attach{order:-1}
+#app .cbox:not(.open) .send{order:5;margin-inline-start:0}
+#app#app .cbox:not(.open) textarea{flex:1;min-width:0;height:26px!important;min-height:0;padding:0 4px;font-size:15.5px;line-height:26px;overflow:hidden}
+#app .cbox:not(.open)~.disc{display:none}
+/* أثناء المحادثة: بلا خلفية (زجاج شفاف ليبقى النص مقروءًا) */
+#app#app:not(.home) .cbox{background:transparent!important;border-color:#ffffff26!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* ───── تصغير عام للنصوص ───── */
+.ans,#app .ans{font-size:15.5px;line-height:1.85}
+.ubub,#app .ubub{font-size:15.5px;line-height:1.75;padding:9px 15px;border-radius:20px}
+.drawer .dbrand{font-size:23px;padding:4px 6px 8px}
+.drawer .libbtn{font-size:14.5px;padding:10px}
+.drawer .convo .c{font-size:14.5px;padding:10px}
+.drawer .grp{font-size:12px}
+.dfb{width:42px;height:42px;transition:width .28s cubic-bezier(.3,1,.4,1),opacity .2s,margin .28s}.dsrch{height:42px}.dsrch input{font-size:14.5px}
+.dfoot{overflow:visible}
+.dfoot.sch .dfb{width:0;opacity:0;margin-inline:-5px;pointer-events:none}
+
+/* ───── الحاسوب ───── */
+@media(min-width:900px){
+ :root{--col:740px;--dw:340px}
+ #app#app header{padding:12px 22px}
+ #app:not(.home) #chat{padding-inline:max(20px,calc((100% - var(--col))/2))!important}
+ #app.home .empty .gt{font-size:26px}
+ #app .composer{padding-bottom:18px}
+ #app .disc{font-size:11.5px}
+ .ubub,#app .ubub{max-width:78%}
+ .mtabs button{font-size:13px}
+}
+
+/* ───── سطر الوكيل الحي: الجملة ثم ثلاث نقاط صغيرة خلفها، والسهم في الطرف المعاكس يتقدّم ويرجع ويتبدّل حجمه ───── */
+.rline.live .ldots{margin-inline-start:2px}
+.rline.live .rchev{margin-inline-start:0;animation:rnudge 1.8s ease-in-out infinite}
+@keyframes rnudge{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-5px) scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.rline.live .rchev{animation:none}}
+
+/* ───── الخطوط الزمنية: متصلة صلبة (بلا نقاط)، وبلا إعادة حركة تُسبّب التقطّع ───── */
+
+
+.tn.in{animation:none!important}
+.sumv .tn,.sumv .tn *{animation-delay:0s!important}
+.tl2{contain:layout style}
+.tn .fcn{margin-inline-start:auto;display:inline-flex;gap:6px;font-size:13px}
+.sumv .tn .srow .fcn{margin-inline-start:auto}
+.sumv .tn .srow .fcn .pl{color:#6fcf8b}.sumv .tn .srow .fcn .mi{color:#f08a8a}
+
+/* ترتيب صف الأزرار في البطاقة المفتوحة: [+][النموذج] … [🎤][إرسال] */
+#app#app .cbox.open #attach{order:0}
+#app#app .cbox.open .pills{order:1}
+#app#app .cbox.open .actl{order:2}
+#app#app .cbox.open .mchip{order:3}
+#app#app .cbox.open .send{order:9;margin-inline-start:0}
+
+/* ───── v3.20: شريط كتابة بلا تخبيص: [+][النموذج] … [🎤][إرسال] — الباقي داخل زر + ثم «المزيد» ───── */
+#app#app .cbox .pills,#app#app .cbox .actl{display:none!important}
+.sdi img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:100002;background:#000e;display:flex;align-items:center;justify-content:center;padding:12px;animation:mtin .2s ease}
+.lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lbx button{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;width:42px;height:42px;border-radius:50%;background:#ffffff22;color:#fff;display:grid;place-items:center}
+
+/* ───── v3.21: الشاشة الأولى — التحية وصندوق الكتابة معًا في منتصف الشاشة ───── */
+#app#app.home{justify-content:center;padding-bottom:max(0px,5vh)}
+#app#app.home::after{display:none}
+#app#app.home header{position:absolute;top:0;inset-inline:0;z-index:3}
+#app#app.home #chatwrap{flex:none;align-items:center;justify-content:center}
+#app#app.home #chat{height:auto;padding:0 18px 22px}
+#app#app.home .composer{flex:none;margin-top:0}
+.sumv .tn.dot .srow .tt{display:block;text-align:right;font-size:15px;color:#cfcfd4}
+.sumv .sdt.thk{font-size:15.5px;line-height:1.85;color:#d9d9de;white-space:normal;word-break:break-word}
+
+/* v3.22 — أزرار الشريط: إرسال مفعّل واضح + زر نزول صغير في الوسط لا يغطي النص */
+#app#app .send:not(.dim):not(.stop){background:#f1ede6;color:#141416}
+#app#app .send.dim{background:#232326;color:#5d5d63}
+#app#app .send.stop{background:#38383b;color:#f2f2f4}
+#app#app .send.stop svg{width:24px;height:24px;stroke:currentColor;stroke-width:2}
+#app .scrollbtn{width:36px;height:36px;left:50%;right:auto;bottom:12px;transform:translateX(-50%);background:#1c1c1fd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #ffffff22;box-shadow:0 2px 10px #0008;opacity:.92}
+#app .scrollbtn svg{width:18px;height:18px}
+
+/* v3.23 — شريط الكتابة كما في الفيديو: [إيقاف/إرسال][ميكروفون] …النص… [+] */
+#mic{width:40px;height:40px;border-radius:50%;background:#38383b;color:#cfcfd4;display:grid;place-items:center;flex:none}
+#mic[hidden]{display:none!important}
+#mic.rec{background:#c0473a;color:#fff;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 7px #c0473a33}}
+#app#app .cbox:not(.open){direction:ltr}
+#app#app .cbox:not(.open) .send{order:1}
+#app#app .cbox:not(.open) #mic{order:2}
+#app#app .cbox:not(.open) textarea{order:3;direction:rtl;text-align:right}
+#app#app .cbox:not(.open) #attach{order:4;background:#38383b;border-radius:50%;width:40px;height:40px}
+#app#app .cbox.open #mic{order:8}
+.rline .ric{display:grid;place-items:center;flex:none;opacity:.85}
+.rline .ric svg{width:17px;height:17px}
+#app#app .cbox:not(.open) .crow{display:contents}
+
+/* تفاصيل الأمر كما في الفيديو: الطلب ▸ صفّا الأمر/الوصف ▸ الاستجابة */
+.skvs{margin:14px 0 0}
+.skv{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;border-top:1px solid #ffffff12}
+.skv:last-child{border-bottom:1px solid #ffffff12}
+.skl{flex:none;width:76px;font-weight:600;color:#f1f1f3;font-size:14.5px}
+.skvv{flex:1;min-width:0;color:#9a9aa1;font-size:13.5px;line-height:1.7;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+.skv:nth-child(2) .skvv{font-family:inherit;font-size:14.5px;word-break:normal}
+
+/* لا حركة زائدة على سطر الشات الحي */
+.rline.live .rchev{animation:none!important}
+
+/* v3.25 — صفّ التفكير المستقل (مثل Claude): سهم + أول سطر مقتطع + ساعة في الطرف */
+.rline.rthk .rl{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rline.rthk .rclk{display:grid;place-items:center;flex:none;color:#8a8a92;opacity:.9}
+.rblock .rline+.rline{margin-top:2px}
+
+/* بطاقة الملف كما في Claude: لوح أيقونة بارز من الأسفل + عنوان + «نوع · لغة» + أيقونة مشاركة */
+.fcard,#app .fcard,#app.agent .fcard{position:relative;display:flex;flex-direction:row;align-items:stretch;gap:0;min-height:104px;padding:0 18px 0 12px;margin:14px 0;border-radius:22px;overflow:hidden;background:#1c1c1e;border:1px solid #ffffff1c}
+.fcard .fic{align-self:flex-end;width:78px;height:76px;margin:0;border-radius:18px 18px 0 0;background:#3a2d1b;border:1.5px solid #77562a;border-bottom:0;color:#e9a24f;display:grid;place-items:center;flex:none;position:relative;margin-top:24px}
+.fcard .fic svg{width:34px;height:34px}
+.fcard .fic.ok{background:#3a2d1b;color:#e9a24f}
+.fcard .fic .fbadge{inset-inline-end:8px;bottom:auto;top:8px}
+.fcard .fmeta{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px 18px}
+.fcard b{font-size:17px;font-weight:500;color:#f4f4f6}
+.fcard small{font-size:14.5px;color:#9a9aa2}
+.fcard .fdl,.fcard .farw{align-self:center;width:44px;height:44px;border-radius:50%;color:#cfcfd4}
+.fcard .fdl svg,.fcard .farw svg{width:24px;height:24px}
+
+/* شرح الرد كما في Claude: نقاط دائرية، عناوين غامقة، أكواد زرقاء، مسافات مريحة */
+#app .ans{font-size:16.5px;line-height:1.95;color:#dedee2}
+#app .ans p{margin:0 0 16px}
+#app .ans strong,#app .ans .h{color:#fff;font-weight:700}
+#app .ans .h{margin:24px 0 10px}
+#app .ans .h1,#app .ans .h2{font-size:20px}#app .ans .h3{font-size:18.5px}
+#app .ans ul{list-style:none;padding:0;margin:0 0 16px}
+#app .ans ul>li{position:relative;padding-inline-start:28px;margin:8px 0}
+#app .ans ul>li::before{content:'';position:absolute;inset-inline-start:7px;top:.82em;width:8px;height:8px;border-radius:50%;background:#e8e8ec}
+#app .ans li>ul{margin:6px 0 2px}#app .ans li>ul>li::before{background:transparent;border:1.6px solid #c9c9cf;width:7px;height:7px}
+#app .ans ol{padding:0;margin:0 0 16px;list-style:none;counter-reset:ol}
+#app .ans ol>li{position:relative;counter-increment:ol;padding-inline-start:34px;margin:9px 0}
+#app .ans ol>li::before{content:counter(ol) '.';position:absolute;inset-inline-start:0;top:0;font-weight:700;color:#fff;min-width:24px;text-align:right}
+#app .ans code{color:#8db4ff;background:#8db4ff1c;border-radius:7px;padding:1px 7px;font-size:.9em}
+.rline.rthk .rl{unicode-bidi:plaintext;text-align:right}
+
+/* v3.26 — مؤشر النقاط الثلاث واحد في كل التطبيق: ثلاث نقاط متطابقة (برتقالية صغيرة) تتناوب شدّتها فقط */
+@keyframes ldp{0%,70%,100%{opacity:.28}35%{opacity:1}}
+#app .dots,#app .dots.sm,#app .ldots{display:inline-flex;align-items:center;gap:5px;height:auto;padding:8px 2px;animation:none;--s:0}
+#app .dots i,#app .dots i:nth-child(n),#app .ldots i,#app .ldots i:nth-child(n){display:block;width:5px;height:5px;border-radius:50%;background:#e0894f;transform:none;animation:ldp 1.2s ease-in-out infinite}
+#app .dots i:nth-child(2),#app .ldots i:nth-child(2){animation-delay:.2s}
+#app .dots i:nth-child(3),#app .ldots i:nth-child(3){animation-delay:.4s}
+#app .rline.live .ldots{padding:0;margin-inline-start:4px}
+/* الملخص: نص التفكير بخط مائل خفيف رمادي مع نقطة صغيرة على الخط، كما في الفيديو */
+.sumv .tn.dot .tt,.sumv .tn.dot .srow .tt{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;color:#aeaeb6;line-height:1.7}
+.sumv .tn.dot.run .nd::after{display:none!important}
+
+/* v3.26 مطابقة صفوف الشات للفيديو: نص رمادي هادئ بلا أيقونة، لمعان خفيف بلا توهج، نقاط صغيرة */
+#app#app .rline{color:#a09f9a;font-size:15px;min-height:32px;padding:4px 0;gap:6px}
+#app#app .rline .ric{display:none}
+#app#app .rline .rchev{width:20px;height:20px;opacity:.8}
+#app#app .rline .rchev svg{width:13px;height:13px}
+#app#app .rline.live{color:#a09f9a}
+#app#app .rline.live .rot{font-weight:400;color:transparent;background:linear-gradient(100deg,#8a8984 38%,#e2e1db 50%,#8a8984 62%) 120% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:shimmer 1.8s linear infinite;filter:none}
+#app#app .ldots i,#app#app .dots i{width:4px;height:4px}
+#app#app .ldots,#app#app .dots{gap:4px}
+@media (prefers-reduced-motion:reduce){#app#app .rline.live .rot{animation:none;background-position:0 0;color:#a09f9a;-webkit-background-clip:border-box;background:none}}
+
+/* v3.26 مطابقة صفحة الملخص للفيديو: أحرف أكبر وأوضح، دوائر داكنة بأيقونة ساطعة، بلا توهج/قوس دوّار */
+.sumv .tn{font-size:17px;line-height:1.5}
+.sumv .tn:not(.dot) .tb,.sumv .tn:not(.dot) .tt{font-weight:600;color:#f3f3f1;font-size:17px}
+.sumv .tn .nd{background:#161617;border:1.5px solid #3b3b3f;color:#f0f0ee}
+.sumv .tn .nd svg{width:14px;height:14px}
+.sumv .tn.run .nd{box-shadow:none!important;animation:none!important;border-color:#3b3b3f}
+.sumv .tn.run .nd::after{display:none!important}
+.sumv .tn.dot .nd{background:#6c6e75;border:0}
+.sumv .tn.dot.run .nd{background:#e3a04f;box-shadow:none!important}
+.sumv .tn.dot .tt,.sumv .tn.dot .srow .tt{font-size:17px;color:#d4d4d8;line-height:1.6}
+.sumv .tn.dot.run .tt{color:#cfcfd4}
+
+/* v3.26 لون التشغيل برتقالي محمرّ كالفيديو + عنوان الخطوة الجارية ساطع */
+.tn.run{--k:#d9b45a;--lc:#d9b45a}
+
+.sumv .tn.dot.run .nd{background:#d9b45a!important}
+.sumv .tn.run:not(.dot),.sumv .tn.run:not(.dot) .tb,.sumv .tn.run:not(.dot) .tt,.sumv .tn.run:not(.dot) .fop,.sumv .tn.run:not(.dot) .fnm{color:#f3f3f1!important;opacity:1}
+.sumv .tn.dot.run .tt{font-size:19px;color:#dcdce0}
+#app#app .ldots i,#app#app .dots i{background:#e2673f}
+.shim,.sumv .shim{background-image:linear-gradient(90deg,#a9a9ad 0%,#a9a9ad 35%,#ffffff 50%,#a9a9ad 65%,#a9a9ad 100%)}
+
+/* v3.27 اتجاه صف الشات كما في الفيديو تمامًا: ‹ نص ••  (الكتلة ملاصقة للحافة اليمنى، الشيفرون يسار النص والنقاط بعده) */
+#app#app .rline{direction:ltr;justify-content:flex-end;width:100%}
+#app#app .rline .rsp{display:none}
+#app#app .rline .rl,#app#app .rline .rot{unicode-bidi:plaintext;text-align:right}
+#app#app .rline.live .ldots,#app#app .rline .ldots{margin-inline-start:6px;margin-inline-end:0}
+#app#app .rline .rchev svg{transform:none}
+#app#app .rline.open .rchev svg{transform:rotate(-90deg)}
+
+/* v3.28 خط الإنجليزية Inter + serif للأفكار، لمعان أنعم، وتلاشي ناعم عند تبدّل نص السطر */
+.sumv .tn.dot .tt,.sumv .tn.dot .srow .tt,.sumv .sdt.thk{font-family:'Source Serif 4',Georgia,'Times New Roman',serif}
+.shim,.sumv .shim{background-image:linear-gradient(90deg,#8b8b90 0%,#8b8b90 28%,#f4f4f1 50%,#8b8b90 72%,#8b8b90 100%);background-size:320% 100%}
+#app#app .rline.live .rot{background-image:linear-gradient(100deg,#85847f 30%,#ecebe5 50%,#85847f 70%);background-size:300% 100%}
+@keyframes swp{from{opacity:0;filter:blur(4px);transform:translateY(3px)}to{opacity:1;filter:blur(0);transform:none}}
+.rline .rl.swp,.rline .rot.swp{animation:swp .4s ease-out}
+#app#app .rline.live .rot.swp{animation:shimmer 1.8s linear infinite,swp .4s ease-out}
+@media (prefers-reduced-motion:reduce){.rline .rl.swp,.rline .rot.swp{animation:none!important}}
+
+/* v3.29 حركة التشغيل لكل فئة أداة (نفس الحركة لكل أمر من نفس النوع) + خط وصل بلا «شقفة» بارزة */
+@keyframes curb{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes wrt{0%,100%{transform:translateY(1px)}50%{transform:translateY(-1.5px)}}
+@keyframes srch{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}75%{transform:translate(-1.5px,1px)}}
+@keyframes spn{to{transform:rotate(360deg)}}
+@keyframes flsh{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.55}}
+.tn.run .nd svg .cur{animation:curb 1s steps(1) infinite}
+.tn.run.kd .nd svg{animation:wrt .8s ease-in-out infinite}
+.tn.run.ks .nd svg{animation:srch 1.4s ease-in-out infinite}
+.tn.run.kg .nd svg{animation:spn 2.6s linear infinite}
+.tn.run.kp .nd svg{animation:flsh 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tn.run .nd svg,.tn.run .nd svg .cur{animation:none}}
+/* خط الوصل: رفيع، ويدخل البرتقالي للعقدة الجارية من منتصف العنصر السابق (لا جزء بارز من أعلى العقدة) */
+
+
+
+
+
+
+/* v3.30 حركة خارجية لكل فئة (حول دائرة الأيقونة) مع الحركة الداخلية — ذهبي خفيف */
+@keyframes rpl{0%{box-shadow:0 0 0 0 rgba(217,180,90,.5)}100%{box-shadow:0 0 0 9px rgba(217,180,90,0)}}
+@keyframes orb{to{transform:rotate(360deg)}}
+@keyframes flr{0%,70%,100%{border-color:#3b3b3f}85%{border-color:#d9b45a}}
+.sumv .tn.run.kc .nd{animation:rpl 1.3s ease-out infinite!important}
+.sumv .tn.run.ks .nd{animation:rpl 2s ease-out infinite!important}
+.sumv .tn.run.kp .nd{animation:flr 1.1s ease-in-out infinite!important}
+.sumv .tn.run.kd .nd::after,.sumv .tn.run.kg .nd::after{display:block!important;content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed rgba(217,180,90,.55);animation:orb 3.4s linear infinite;background:none}
+.sumv .tn.run.kg .nd::after{border-style:dotted;animation-duration:2.2s}
+@media (prefers-reduced-motion:reduce){.sumv .tn.run .nd,.sumv .tn.run .nd::after{animation:none!important}}
+
+/* v3.31 بطاقة ملف كاملة في الملخص (إنشاء/تحرير) + أزرار الصندوق دوائر متطابقة + انتقال فتح/تصغير ناعم */
+.fmini{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 12px;border:1px solid #34343a;border-radius:14px;background:#19191b;direction:ltr;text-align:left;max-width:100%}
+.fmini .fx{flex:none;font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;color:#d9b45a;background:#2a2518;border:1px solid #4a3f22;border-radius:8px;padding:6px 8px}
+.fmini .fmb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fmini .fmb b{font:600 14px/1.3 Inter,sans-serif;color:#f1f1ef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmini .fmb small{font:400 12px/1.2 Inter,sans-serif;color:#8d8d92}
+.fmini .fpl,.fmini .fmi{flex:none;font:600 12px Inter,sans-serif}.fmini .fpl{color:#7fcf8e}.fmini .fmi{color:#ef8b8b}
+#app#app #mic,#app#app #send{border-radius:50%;width:38px;height:38px;min-width:38px;padding:0;display:grid;place-items:center}
+#app#app #mic{background:#2c2c2f}
+#app#app .cbox{transition:border-radius .2s ease,padding .2s ease,min-height .2s ease}
+#app#app .cbox.open .crow>*,#app#app .cbox.open #msel{animation:chipin .22s ease-out both}
+@keyframes chipin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#app#app .cbox,#app#app .cbox.open .crow>*{transition:none;animation:none}}
+.sumv .srow:has(.fmini){flex-wrap:wrap;row-gap:0}
+.sumv .srow .fmini{flex:0 0 100%;box-sizing:border-box;width:100%}
+.fmini .fmb small{white-space:nowrap}
+
+/* v3.32 فتح/تسكير مستقر: بلا حركة لكل عنصر (كانت تُظهر النص مبتورًا والزر يتمدّد أثناء الانتقال) */
+#app#app .cbox.open,#app#app .cbox.open .crow>*,#app#app .cbox.open #msel,#app#app .cbox.open #mchip{animation:none!important}
+#app#app .cbox{transition:none!important}
+#app#app .cbox.open #mchip{flex:0 1 auto;min-width:0;max-width:62%}
+
+/* v3.32 صف الحالة الجاري: لا تمدّد ولا قصّ للنص (الشيفرون ملاصق للنص) */
+#app#app .rline .rl,#app#app .rline .rot{flex:0 1 auto;min-width:0}
+#app#app .rline .rot{display:inline-block;overflow:visible}
+
+/* v3.32 قوائم + والمزيد: صفوف أنيقة، أيقونة في دائرة، عنوان ووصف فوق بعض */
+body .pmenu{background:#232326f2;border:1px solid #38383d;border-radius:22px;padding:8px;box-shadow:0 18px 50px #000a}
+body .pmenu.wide{padding:8px}
+body .pmenu .pr{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:14px;row-gap:1px;padding:10px 12px;border-radius:16px;min-height:60px;text-align:right}
+body .pmenu .pr>svg:first-child{grid-row:1/3;grid-column:1;width:42px;height:42px;box-sizing:border-box;padding:11px;border-radius:50%;background:#303034;color:#e8e8ea}
+body .pmenu .pr .t{grid-column:2;grid-row:1;font-size:16px;font-weight:500;color:#f3f3f1;align-self:end}
+body .pmenu .pr .d{grid-column:2;grid-row:2;flex:none;margin:0;text-align:right;font-size:13px;color:#8e8e94;align-self:start}
+body .pmenu .pr:not(:has(.d)) .t{grid-row:1/3;align-self:center}
+body .pmenu .pr .chk,body .pmenu .pr .v,body .pmenu .pr .rm{grid-column:3;grid-row:1/3;margin:0}
+body .pmenu .pr:active{background:#ffffff10}
+body .pmenu .pr+.pr{border-top:1px solid #ffffff0a}
+/* v3.32 لمعان النص: تكرار الخلفية كي لا يختفي جزء من النص أثناء الحركة */
+#app#app .rline.live .rot,.shim,.sumv .shim{background-repeat:repeat-x!important}
+
+/* v3.33 شارة حالة تحليل الصورة المرفقة */
+.fchip .fbz,.fchip .fok{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:999px;background:#2b2b2e;color:#c9c9ce;white-space:nowrap}
+.fchip .fbz{color:#d9b45a;animation:fbp 1.1s ease-in-out infinite}.fchip .fok{color:#7fcf8e}
+@keyframes fbp{50%{opacity:.45}}
+
+/* v3.33 ورقة إنشاء الصور وبطاقة الصورة المولَّدة */
+.gsheet{position:fixed;inset:0;z-index:200;background:#000a;display:flex;align-items:flex-end;justify-content:center;animation:gfade .15s}
+@keyframes gfade{from{opacity:0}}
+.gbox{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#1e1e20;border:1px solid #333337;border-radius:26px 26px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.gbox .ghd{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+.gbox .ghd .ib{width:36px;height:36px;border-radius:50%;background:#2b2b2e}
+.gta{width:100%;box-sizing:border-box;min-height:84px;resize:none;background:#151516;border:1px solid #38383d;border-radius:16px;padding:12px 14px;color:#f1f1f3;font:16px/1.7 inherit}
+.gst{font-size:13.5px;color:#9a9aa0;min-height:0}.gst.busy{color:#d9b45a;animation:fbp 1.1s ease-in-out infinite}.gst.err{color:#ef8b8b}
+.gpv img{width:100%;border-radius:16px;display:block}
+.gbt{display:flex;gap:10px}.gb{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#2c2c2f;color:#f1f1f3;font-size:15px}
+.gb.pri{background:#f1f1ef;color:#161617;font-weight:600;flex:1;justify-content:center}.gb:disabled{opacity:.5}
+.gimg{margin:10px 0;max-width:420px}.gimg img{width:100%;border-radius:18px;display:block;cursor:zoom-in;background:#202022}
+.gimg figcaption{font-size:12.5px;color:#8e8e94;margin:6px 4px;direction:ltr;text-align:left;line-height:1.5}
+.gimg .gact{display:flex;gap:8px}.gimg .gb{padding:7px 12px;font-size:13px;background:#26262a}
+.gview{position:fixed;inset:0;z-index:300;background:#000e;display:grid;place-items:center}.gview img{max-width:96vw;max-height:90vh;border-radius:12px}.gview .ib{position:absolute;top:14px;right:14px;background:#2b2b2e;border-radius:50%;width:40px;height:40px}
+
+/* v3.36 — وضع إنشاء الصور: شريحة زرقاء في الصندوق + مربع شفاف متوهج أثناء الإنشاء */
+#app#app .imode{display:flex;align-items:center;gap:10px;padding:10px 14px 0;flex-wrap:wrap}
+#app#app .imode[hidden]{display:none}
+.ichip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 6px 0 13px;border-radius:16px;background:rgba(77,141,255,.16);border:1px solid rgba(96,156,255,.42);color:#86b6ff;font-size:14px;font-weight:600;animation:ichin .22s ease}
+.ichip svg{flex:none}
+.ichip b{font-weight:600}
+.ichip button{width:22px;height:22px;border-radius:50%;border:0;background:rgba(96,156,255,.22);color:inherit;display:grid;place-items:center;padding:0;cursor:pointer}
+.imode small{color:#8e9096;font-size:12.5px}
+#app#app .cbox.imgm{border-color:rgba(96,156,255,.5);box-shadow:0 0 0 1px rgba(96,156,255,.18),0 0 22px rgba(77,141,255,.12)}
+@keyframes ichin{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
+.gpend{position:relative;width:min(270px,74%);aspect-ratio:1/1;margin:12px 0;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:gglow 2.6s ease-in-out infinite}
+.gpend .gpo{position:absolute;width:62%;height:62%;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(120,170,255,.75),rgba(168,120,255,.38) 48%,transparent 72%);filter:blur(16px);animation:gfloat 3.4s ease-in-out infinite}
+.gpend::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);transform:translateX(-100%);animation:gsweep 2.2s ease-in-out infinite}
+.gpend span{position:relative;z-index:1;font-size:13px;color:#d6dae4;letter-spacing:.2px;margin-top:66%;opacity:.9}
+@keyframes gfloat{0%,100%{transform:translate(-16%,-12%) scale(.88)}50%{transform:translate(16%,10%) scale(1.12)}}
+@keyframes gsweep{to{transform:translateX(100%)}}
+@keyframes gglow{0%,100%{box-shadow:0 0 0 rgba(96,156,255,0)}50%{box-shadow:0 0 26px rgba(96,156,255,.28)}}
+.gimg img{animation:gimgin .55s ease}
+@keyframes gimgin{from{opacity:0;transform:scale(.97);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.gerr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:11px 13px;border-radius:14px;background:rgba(255,90,90,.08);border:1px solid rgba(255,90,90,.25);color:#ffb4b4;font-size:13.5px;line-height:1.6;max-width:420px}
+.gerr .gb{padding:7px 12px;font-size:13px;background:#26262a;color:#ececee}
+@media (prefers-reduced-motion:reduce){.gpend,.gpend .gpo,.gpend::after{animation:none}}

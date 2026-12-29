@@ -1,0 +1,13 @@
+{
+  "name": "agent-terminal",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": { "label": "Agent Terminal", "onAutoForward": "silent" }
+  },
+  "secrets": {
+    "AGENT_EXEC_TOKEN": { "description": "سر مشترك (16 حرفًا فأكثر) بين الموقع ومنفّذ الطرفية — ضع نفس القيمة في Vercel باسم CODESPACE_TOKEN" },
+    "AGENT_STOP_TOKEN": { "description": "اختياري: توكن GitHub (Personal Access Token) بصلاحية codespace ليوقف المنفّذ الـ Codespace تلقائيًا بعد انتهاء المهمة أو خمول 5 دقائق" }
+  },
+  "postStartCommand": "nohup node codespace/executor.js > /tmp/agent-executor.log 2>&1 &"
+}

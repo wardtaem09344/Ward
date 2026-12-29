@@ -1,0 +1,24 @@
+/* سلسلة الأدوات وصف المتصفح (v3.9)
+   ترتيب التحميل مهم: الطبقات اللاحقة تتقدّم على السابقة (انظر index.html). */
+/* ═══ v3.9: سلسلة الأدوات + صف المتصفح + نافذة المتصفح المباشر ═══ */
+.chain{position:relative;padding-inline-start:16px;margin:6px 0}
+.chain::before{content:'';position:absolute;inset-inline-start:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(180deg,#bc9970,#ecd7b3,#bc9970,#ecd7b3);background-size:100% 300%;animation:cflow 1.4s linear infinite}
+@keyframes cflow{to{background-position:0 -300%}}
+.fop.browse{align-items:center}
+.fop.browse .bthumb{margin-inline-start:auto;position:relative;width:58px;height:38px;border-radius:9px;background:#26272b;border:1px solid #ffffff1f;overflow:hidden;display:grid;place-items:center;flex:none;cursor:pointer;color:#9aa0ad}
+.fop.browse .bthumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fop.browse .bthumb.live{border-color:#bc9970;box-shadow:0 0 12px #bc997066}
+.bdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4f;animation:bdot 1.2s ease-in-out infinite}
+.bthumb .bdot{position:absolute;top:4px;inset-inline-end:4px}
+@keyframes bdot{50%{opacity:.35}}
+.bpback{align-items:flex-end}
+.bpanel{width:100%;max-width:900px;height:88dvh;background:#1b1c1f;border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;animation:asup .2s ease-out;overflow:hidden}
+.bph{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bpt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bpt b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bps{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px}.bps.on{color:#ff6b6d}
+.bpv{flex:1;min-height:0;background:#0f1012;display:flex}
+.bpv iframe{width:100%;height:100%;border:0;background:#fff}
+.bpv img{width:100%;height:100%;object-fit:contain}
+.bpe{margin:auto;color:var(--muted)}
+.bpl{display:block;text-align:center;padding:12px;color:#bc9970;border-top:1px solid var(--line)}
